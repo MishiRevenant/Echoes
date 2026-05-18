@@ -65,7 +65,7 @@ export default function DestinationPage({ params }: PageProps) {
     const exps = experiences[dest.slug] ?? defaultExperiences;
 
     return (
-        <main className="bg-warm-white min-h-screen">
+        <main className="min-h-screen" style={{ backgroundColor: '#F0E6D3' }}>
             <Header />
 
             {/* ── Hero ── */}
@@ -101,20 +101,35 @@ export default function DestinationPage({ params }: PageProps) {
             </div>
 
             {/* ── Intro ── */}
-            <section className="max-w-3xl mx-auto px-6 py-16">
-                <p className="font-serif text-xl md:text-2xl font-light text-charcoal leading-relaxed text-center">
-                    "{dest.tagline}" — where luxury meets the spirit of Peru's most iconic landscapes.
-                </p>
-                <div className="h-px w-12 bg-earth mx-auto mt-8" />
+            <section className="relative overflow-hidden py-16" style={{ background: 'linear-gradient(135deg, #F0E6D3 0%, #EAD9C4 50%, #E3CEAF 100%)' }}>
+                <div
+                    className="absolute inset-0 opacity-[0.04] pointer-events-none"
+                    style={{
+                        backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23854E3D' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+                    }}
+                />
+                <div className="relative z-10 max-w-3xl mx-auto px-6 text-center">
+                    <p className="font-display text-xl md:text-2xl font-semibold text-bosque leading-relaxed">
+                        &ldquo;{dest.tagline}&rdquo; &mdash; where luxury meets the spirit of Peru&apos;s most iconic landscapes.
+                    </p>
+                    <div className="h-px w-12 bg-arcilla mx-auto mt-8" />
+                </div>
             </section>
 
             {/* ── Experiences Grid ── */}
-            <section className="max-w-5xl mx-auto px-6 pb-24">
+            <section className="relative overflow-hidden pb-24" style={{ backgroundColor: '#F0E6D3' }}>
+                <div
+                    className="absolute inset-0 opacity-[0.025] pointer-events-none"
+                    style={{
+                        backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23483331' fill-opacity='1'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+                    }}
+                />
+                <div className="relative z-10 max-w-5xl mx-auto px-6">
                 <div className="flex items-center justify-between mb-10">
                     <div>
-                        <p className="overline-text mb-2">Curated for you</p>
-                        <h2 className="font-serif text-2xl md:text-3xl font-light text-charcoal">
-                            STAYS & EXPERIENCES
+                        <p className="text-[10px] tracking-[0.3em] uppercase text-arcilla mb-2">Curated for you</p>
+                        <h2 className="font-display text-2xl md:text-3xl font-semibold text-bosque tracking-wide">
+                            STAYS &amp; EXPERIENCES
                         </h2>
                     </div>
                 </div>
@@ -146,6 +161,7 @@ export default function DestinationPage({ params }: PageProps) {
                             </a>
                         </div>
                     ))}
+                </div>
                 </div>
             </section>
 

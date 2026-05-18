@@ -38,7 +38,7 @@ export default function ContactPage() {
         setErrorMsg('');
 
         try {
-            const res = await fetch('/api/contact', {
+            const res = await fetch('/contact.php', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(form),
@@ -64,20 +64,21 @@ export default function ContactPage() {
             <Header />
 
             {/* Hero */}
-            <section className="relative h-[42vh] min-h-[300px] bg-tierra flex items-end overflow-hidden">
+            <section className="relative h-[42vh] min-h-[300px] flex items-end overflow-hidden" style={{ backgroundColor: '#41452B' }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                     src="https://images.pexels.com/photos/2356045/pexels-photo-2356045.jpeg?auto=compress&w=1400"
                     alt="Contact us"
                     className="absolute inset-0 w-full h-full object-cover opacity-25"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-tierra via-tierra/60 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-bosque via-bosque/60 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-r from-bosque/40 to-transparent" />
                 <div className="relative z-10 max-w-[1200px] mx-auto px-8 pb-16">
-                    <p className="text-arcilla text-[10px] tracking-[0.3em] uppercase mb-3">Get in Touch</p>
+                    <p className="text-ocaso text-[10px] tracking-[0.3em] uppercase mb-3">Get in Touch</p>
                     <h1 className="font-display text-4xl md:text-6xl font-semibold text-white tracking-wider">
                         CONTACT US
                     </h1>
-                    <div className="mt-4 h-px w-16 bg-arcilla" />
+                    <div className="mt-4 h-px w-16 bg-ocaso" />
                     <p className="mt-5 text-white/60 max-w-md text-sm leading-relaxed font-light">
                         Every great journey begins with a conversation. Tell us about your dream trip.
                     </p>
@@ -85,7 +86,14 @@ export default function ContactPage() {
             </section>
 
             {/* Contact Layout */}
-            <section className="bg-crema py-16 md:py-24">
+            <section className="relative py-16 md:py-24 overflow-hidden" style={{ backgroundColor: '#F5EDE0' }}>
+                {/* Subtle grain texture */}
+                <div
+                    className="absolute inset-0 opacity-[0.03] pointer-events-none"
+                    style={{
+                        backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E")`,
+                    }}
+                />
                 <div className="max-w-[1200px] mx-auto px-6 md:px-8">
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
 

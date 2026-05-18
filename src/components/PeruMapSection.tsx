@@ -20,10 +20,10 @@ const PeruLeafletMap = dynamic(() => import('./PeruLeafletMap'), {
 /* Category label + colour pill */
 const catLabel: Record<Destination['category'], { label: string; bg: string }> = {
     citadel: { label: 'Citadel', bg: 'bg-red-800' },
-    city: { label: 'City', bg: 'bg-charcoal' },
-    nature: { label: 'Nature', bg: 'bg-olive' },
-    amazon: { label: 'Amazon', bg: 'bg-green-800' },
-    culture: { label: 'Culture', bg: 'bg-earth' },
+    city:    { label: 'City',    bg: 'bg-tierra' },
+    nature:  { label: 'Nature',  bg: 'bg-bosque/60' },
+    amazon:  { label: 'Amazon',  bg: 'bg-bosque' },
+    culture: { label: 'Culture', bg: 'bg-arcilla/70' },
 };
 
 export default function PeruMapSection() {
@@ -43,16 +43,16 @@ export default function PeruMapSection() {
     }, []);
 
     return (
-        <section id="map-section" className="bg-warm-white pt-16 pb-0 overflow-hidden">
+        <section id="map-section" className="pt-16 pb-0 overflow-hidden" style={{ backgroundColor: '#41452B' }}>
             {/* ── Section Header ── */}
             <div className="text-center mb-10 px-6">
-                <p className="overline-text mb-3">Explore Peru</p>
-                <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-wider text-tierra">
+                <p className="text-[10px] tracking-[0.3em] uppercase text-ocaso mb-3">Explore Peru</p>
+                <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-wider text-white">
                     JOURNEY THROUGH THE ANDES
                 </h2>
-                <div className="mt-4 h-px w-16 bg-arcilla mx-auto" />
-                <p className="mt-5 text-sm text-tierra-light font-light max-w-xl mx-auto leading-relaxed">
-                    Discover Peru's most extraordinary destinations. Select any point on the map to explore the region.
+                <div className="mt-4 h-px w-16 bg-ocaso mx-auto" />
+                <p className="mt-5 text-sm text-white/60 font-light max-w-xl mx-auto leading-relaxed">
+                    Discover Peru&apos;s most extraordinary destinations. Select any point on the map to explore the region.
                 </p>
             </div>
 
@@ -90,11 +90,11 @@ export default function PeruMapSection() {
                 </div>
 
                 {/* SIDEBAR PANEL */}
-                <div className="w-full lg:w-[380px] xl:w-[420px] flex-shrink-0 bg-tierra min-h-[340px] lg:h-[700px] flex flex-col">
+                <div className="w-full lg:w-[380px] xl:w-[420px] flex-shrink-0 min-h-[340px] lg:h-[700px] flex flex-col" style={{ backgroundColor: '#2d3020' }}>
                     {/* Destination List (scrollable, top) */}
                     <div className="flex-1 overflow-y-auto">
                         <div className="p-5 border-b border-white/10">
-                            <p className="text-[9px] tracking-[0.25em] uppercase text-white/40">
+                            <p className="text-[9px] tracking-[0.25em] uppercase text-ocaso/60">
                                 {destinations.length} Destinations
                             </p>
                         </div>
@@ -106,21 +106,21 @@ export default function PeruMapSection() {
                                     <li key={dest.id}>
                                         <button
                                             onClick={() => handleSelect(dest.id)}
-                                            className={`w-full flex items-center gap-4 px-5 py-4 text-left border-b border-white/5 transition-all duration-300 group ${isActive ? 'bg-white/8' : 'hover:bg-white/5'
+                                            className={`w-full flex items-center gap-4 px-5 py-4 text-left border-b border-white/5 transition-all duration-300 group ${isActive ? 'bg-white/10' : 'hover:bg-white/5'
                                                 }`}
                                         >
                                             {/* Number */}
                                             <span
-                                                className={`text-[11px] font-light flex-shrink-0 w-6 ${isActive ? 'text-arcilla' : 'text-white/30'}`}
+                                                className={`text-[11px] font-light flex-shrink-0 w-6 ${isActive ? 'text-ocaso' : 'text-white/25'}`}
                                             >
                                                 {String(i + 1).padStart(2, '0')}
                                             </span>
                                             {/* Name */}
                                             <div className="flex-1 min-w-0">
-                                                <p className={`text-xs tracking-[0.1em] uppercase font-light truncate ${isActive ? 'text-white' : 'text-white/60 group-hover:text-white/80'}`}>
+                                                <p className={`text-xs tracking-[0.1em] uppercase font-light truncate ${isActive ? 'text-white' : 'text-white/55 group-hover:text-white/80'}`}>
                                                     {dest.name}
                                                 </p>
-                                                <p className="text-[9px] text-white/30 truncate mt-0.5">{dest.region}</p>
+                                                <p className="text-[9px] text-white/25 truncate mt-0.5">{dest.region}</p>
                                             </div>
                                             {/* Badge */}
                                             <span className={`text-[7px] tracking-[0.1em] uppercase px-1.5 py-0.5 text-white rounded-sm flex-shrink-0 ${bg}`}>

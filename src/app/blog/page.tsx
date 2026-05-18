@@ -85,28 +85,28 @@ export default function BlogPage() {
             <Header />
 
             {/* Hero */}
-            <section className="relative h-[45vh] min-h-[320px] bg-tierra flex items-end overflow-hidden">
+            <section className="relative h-[45vh] min-h-[320px] flex items-end overflow-hidden" style={{ backgroundColor: '#41452B' }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                     src="https://images.pexels.com/photos/2356053/pexels-photo-2356053.jpeg?auto=compress&w=1400"
                     alt="Blog hero"
-                    className="absolute inset-0 w-full h-full object-cover opacity-40"
+                    className="absolute inset-0 w-full h-full object-cover opacity-30"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-tierra via-tierra/50 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-bosque via-bosque/60 to-transparent" />
                 <div className="relative z-10 max-w-[1200px] mx-auto px-8 pb-16">
-                    <p className="text-arcilla text-[10px] tracking-[0.3em] uppercase mb-3">Stories & Insights</p>
+                    <p className="text-ocaso text-[10px] tracking-[0.3em] uppercase mb-3">Stories &amp; Insights</p>
                     <h1 className="font-display text-4xl md:text-6xl font-semibold text-white tracking-wider">
                         THE BLOG
                     </h1>
-                    <div className="mt-4 h-px w-16 bg-arcilla" />
+                    <div className="mt-4 h-px w-16 bg-ocaso" />
                 </div>
             </section>
 
             {/* Featured Article */}
-            <section className="bg-crema pt-16 pb-10">
+            <section className="pt-16 pb-10" style={{ backgroundColor: '#41452B' }}>
                 <div className="max-w-[1200px] mx-auto px-6 md:px-8">
-                    <p className="overline-text mb-8">Featured Story</p>
-                    <article className="group grid grid-cols-1 lg:grid-cols-2 gap-0 bg-white shadow-sm hover:shadow-lg transition-shadow duration-500">
+                    <p className="text-[10px] tracking-[0.3em] uppercase text-ocaso mb-8">Featured Story</p>
+                    <article className="group grid grid-cols-1 lg:grid-cols-2 gap-0 shadow-lg hover:shadow-2xl transition-shadow duration-500" style={{ backgroundColor: '#2d3020' }}>
                         <div className="relative h-72 lg:h-auto overflow-hidden">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
@@ -116,17 +116,17 @@ export default function BlogPage() {
                             />
                         </div>
                         <div className="p-8 lg:p-12 flex flex-col justify-center">
-                            <span className="text-[9px] tracking-[0.25em] uppercase text-arcilla mb-3">{featured.category}</span>
-                            <h2 className="font-display text-2xl md:text-3xl font-semibold text-tierra leading-snug mb-4">
+                            <span className="text-[9px] tracking-[0.25em] uppercase text-ocaso mb-3">{featured.category}</span>
+                            <h2 className="font-display text-2xl md:text-3xl font-semibold text-white leading-snug mb-4">
                                 {featured.title}
                             </h2>
-                            <p className="text-tierra-light text-sm leading-relaxed font-light mb-6">{featured.excerpt}</p>
-                            <div className="flex items-center gap-4 text-[10px] text-tierra/40 mb-8">
+                            <p className="text-white/60 text-sm leading-relaxed font-light mb-6">{featured.excerpt}</p>
+                            <div className="flex items-center gap-4 text-[10px] text-white/30 mb-8">
                                 <span>{featured.date}</span>
                                 <span>·</span>
                                 <span>{featured.readTime}</span>
                             </div>
-                            <a href={`/blog/${featured.slug}`} className="cta-link w-fit">
+                            <a href={`/blog/${featured.slug}`} className="text-[11px] tracking-[0.25em] uppercase border-b border-ocaso pb-0.5 hover:border-ocaso/60 text-ocaso transition-colors duration-300 cursor-pointer inline-block w-fit">
                                 READ STORY
                             </a>
                         </div>
@@ -135,11 +135,12 @@ export default function BlogPage() {
             </section>
 
             {/* Article Grid */}
-            <section className="bg-crema pb-20">
+            <section className="pb-20 pt-8" style={{ backgroundColor: '#41452B' }}>
                 <div className="max-w-[1200px] mx-auto px-6 md:px-8">
+                    <p className="text-[10px] tracking-[0.3em] uppercase text-ocaso mb-8">More Stories</p>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
                         {rest.map((article) => (
-                            <article key={article.id} className="group bg-white shadow-sm hover:shadow-md transition-shadow duration-400">
+                            <article key={article.id} className="group shadow-sm hover:shadow-md transition-shadow duration-400" style={{ backgroundColor: '#2d3020' }}>
                                 <div className="relative h-48 overflow-hidden">
                                     {/* eslint-disable-next-line @next/next/no-img-element */}
                                     <img
@@ -147,20 +148,20 @@ export default function BlogPage() {
                                         alt={article.title}
                                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                                     />
-                                    <span className="absolute top-3 left-3 text-[8px] tracking-[0.2em] uppercase bg-tierra/80 text-white px-2.5 py-1">
+                                    <span className="absolute top-3 left-3 text-[8px] tracking-[0.2em] uppercase bg-bosque/90 text-white px-2.5 py-1">
                                         {article.category}
                                     </span>
                                 </div>
                                 <div className="p-6">
-                                    <h3 className="font-display text-lg font-semibold text-tierra leading-snug mb-3 group-hover:text-arcilla transition-colors duration-300">
+                                    <h3 className="font-display text-lg font-semibold text-white leading-snug mb-3 group-hover:text-ocaso transition-colors duration-300">
                                         {article.title}
                                     </h3>
-                                    <p className="text-tierra-light text-xs leading-relaxed font-light mb-4 line-clamp-3">
+                                    <p className="text-white/50 text-xs leading-relaxed font-light mb-4 line-clamp-3">
                                         {article.excerpt}
                                     </p>
                                     <div className="flex items-center justify-between">
-                                        <span className="text-[9px] text-tierra/40 tracking-wide">{article.date} · {article.readTime}</span>
-                                        <a href={`/blog/${article.slug}`} className="text-[9px] tracking-[0.2em] uppercase text-arcilla border-b border-arcilla/40 hover:border-arcilla pb-0.5 transition-colors duration-300">
+                                        <span className="text-[9px] text-white/30 tracking-wide">{article.date} · {article.readTime}</span>
+                                        <a href={`/blog/${article.slug}`} className="text-[9px] tracking-[0.2em] uppercase text-ocaso border-b border-ocaso/40 hover:border-ocaso pb-0.5 transition-colors duration-300">
                                             Read
                                         </a>
                                     </div>

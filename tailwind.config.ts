@@ -17,6 +17,8 @@ const config: Config = {
                 cielo: '#273761',
                 'cielo-light': '#3D5490',
                 bosque: '#41452B',
+                'bosque-dark': '#2d3020',
+                olive: '#41452B',
                 arcilla: '#854E3D',
                 'arcilla-light': '#A86A57',
                 ocaso: '#CEAB83',

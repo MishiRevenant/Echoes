@@ -129,9 +129,18 @@ export default function BelmondSection() {
     };
 
     return (
-        <section id="belmond-section" className="bg-crema py-16 md:py-24">
+        <section id="belmond-section" className="relative py-16 md:py-24 overflow-hidden" style={{ backgroundColor: '#EAD9C4' }}>
+            {/* Subtle diagonal texture */}
+            <div
+                className="absolute inset-0 opacity-[0.35] pointer-events-none"
+                style={{
+                    backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23854E3D' fill-opacity='0.06'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+                }}
+            />
+            {/* Gradient vignette */}
+            <div className="absolute inset-0 bg-gradient-to-br from-crema via-crema-dark/60 to-crema opacity-70 pointer-events-none" />
             {/* ── Section Title ── */}
-            <div className="text-center mb-10 md:mb-14 px-6">
+            <div className="relative z-10 text-center mb-10 md:mb-14 px-6">
                 <div className="flex items-center justify-center gap-3 mb-3">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src="/LogoSolo-white.svg" alt="" className="h-5 w-auto opacity-60" style={{ filter: 'brightness(0) saturate(100%) invert(35%) sepia(30%) saturate(400%) hue-rotate(5deg)' }} aria-hidden="true" />
@@ -146,7 +155,7 @@ export default function BelmondSection() {
             </div>
 
             {/* ── Main Carousel Container ── */}
-            <div className="max-w-[1200px] mx-auto px-4 md:px-8">
+            <div className="relative z-10 max-w-[1200px] mx-auto px-4 md:px-8">
                 <div className="flex flex-col lg:flex-row gap-0 lg:gap-12 items-start">
 
                     {/* ── LEFT: Media Carousel ── */}

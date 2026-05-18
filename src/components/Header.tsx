@@ -146,10 +146,10 @@ export default function Header() {
                         </button>
                     </div>
 
-                    {/* CENTER : Brand Logo */}
+                    {/* CENTER : Brand Logo — click to go home */}
                     <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center">
                         {/* Logo image — fades in on load, fallback text shown if it fails */}
-                        <div className="relative h-10 md:h-12 flex items-center justify-center">
+                        <a href="/" className="relative h-10 md:h-12 flex items-center justify-center cursor-pointer" aria-label="Echoes of the Andes — Home">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
                                 src="/LogoHeader-white.svg"
@@ -165,7 +165,7 @@ export default function Header() {
                                     ECHOES OF THE ANDES
                                 </span>
                             )}
-                        </div>
+                        </a>
                     </div>
 
                     {/* RIGHT : Language | Account | Book */}
@@ -220,14 +220,9 @@ export default function Header() {
                             </AnimatePresence>
                         </div>
 
-                        {/* Account – desktop only */}
-                        <button className="hidden md:flex items-center gap-1 text-white/80 hover:text-white transition-colors duration-300">
-                            <User size={12} strokeWidth={1.5} />
-                            <span className="text-[10px] tracking-[0.15em] uppercase">Account</span>
-                        </button>
-                        {/* Book – always visible */}
-                        <a href="/packages" className="book-btn text-[9px] md:text-[10px] px-3 md:px-5 py-1.5 md:py-2">
-                            BOOK
+                        {/* Blogs – always visible */}
+                        <a href="/blog" className="book-btn text-[9px] md:text-[10px] px-3 md:px-5 py-1.5 md:py-2">
+                            BLOGS
                         </a>
                     </div>
                 </div>
@@ -443,10 +438,7 @@ export default function Header() {
                                     </AnimatePresence>
                                 </div>
 
-                                <button className="flex items-center gap-2 text-white/70 hover:text-white transition-colors">
-                                    <User size={14} strokeWidth={1.5} />
-                                    <span className="text-[11px] tracking-[0.2em] uppercase">Account</span>
-                                </button>
+
                             </div>
                         </motion.div>
                     </>

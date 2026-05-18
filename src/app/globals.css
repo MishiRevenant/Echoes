@@ -13,10 +13,18 @@
   --bosque: #41452B;
   --ocaso: #CEAB83;
   --kantuta: #B466A3;
+
+  /* ── Seasonal accent variables (defaults = Andean Autumn) ── */
+  /* Overridden at runtime by SeasonalTheme.tsx                 */
+  --season-accent: #c0732a;
+  --season-secondary: #5c3317;
+  --season-glow: 0 0 40px rgba(192, 115, 42, 0.25);
 }
 
 html {
   scroll-behavior: smooth;
+  /* Smooth transition when seasonal CSS variables are injected */
+  transition: color 0.6s ease;
 }
 
 * {
@@ -43,6 +51,11 @@ body {
     @apply border border-white/70 text-white text-[10px] tracking-[0.2em] uppercase px-5 py-2 hover:bg-white hover:text-tierra transition-all duration-300 cursor-pointer;
   }
 
+  /* On hover, use seasonal accent as background */
+  .book-btn:hover {
+    box-shadow: var(--season-glow);
+  }
+
   .book-btn-dark {
     @apply border border-tierra text-tierra text-[10px] tracking-[0.2em] uppercase px-5 py-2 hover:bg-tierra hover:text-white transition-all duration-300 cursor-pointer;
   }
@@ -52,13 +65,22 @@ body {
   }
 
   .overline-text {
-    @apply text-[10px] tracking-[0.3em] uppercase text-arcilla font-sans;
+    @apply text-[10px] tracking-[0.3em] uppercase font-sans;
+    color: var(--season-accent);
+    transition: color 0.6s ease;
   }
 
   .cta-link {
-    @apply text-[11px] tracking-[0.25em] uppercase border-b border-tierra pb-0.5 hover:border-arcilla hover:text-arcilla transition-colors duration-300 cursor-pointer inline-block;
+    @apply text-[11px] tracking-[0.25em] uppercase border-b pb-0.5 transition-colors duration-300 cursor-pointer inline-block;
+    color: var(--tierra);
+    border-color: var(--tierra);
+  }
+  .cta-link:hover {
+    color: var(--season-accent);
+    border-color: var(--season-accent);
   }
 }
+
 
 /* Scrollbar */
 ::-webkit-scrollbar {
