@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-const SITE_URL = 'https://www.echoesoftheandes.com';
+const SITE_URL = 'https://echoesoftheandeslatam.com';
 
 export default function sitemap(): MetadataRoute.Sitemap {
     return [

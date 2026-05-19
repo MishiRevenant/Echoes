@@ -1,0 +1,67 @@
+# ── Echoes of the Andes LATAM — Hostinger Apache Config ──────────────────────
+# This file is served at the root of public_html alongside the Next.js static export.
+# It handles:
+#   1. www → non-www canonical redirect
+#   2. HTTPS enforcement
+#   3. HTML extension rewriting for Next.js static export routes
+#   4. Clean 404 fallback
+
+Options -Indexes
+
+# ── Force HTTPS ───────────────────────────────────────────────────────────────
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Redirect HTTP → HTTPS
+    RewriteCond %{HTTPS} off
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+    # Redirect www.echoesoftheandeslatam.com → echoesoftheandeslatam.com (non-www canonical)
+    RewriteCond %{HTTP_HOST} ^www\.echoesoftheandeslatam\.com$ [NC]
+    RewriteRule ^ https://echoesoftheandeslatam.com%{REQUEST_URI} [R=301,L]
+
+    # ── Next.js static export: serve .html for extensionless paths ────────────
+    # Skip if the file already exists or is a directory
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Try path/index.html first (Next.js trailing-slash pages)
+    RewriteCond %{REQUEST_FILENAME}/index.html -f
+    RewriteRule ^(.+)$ $1/index.html [L]
+
+    # Then try path.html (flat pages)
+    RewriteCond %{REQUEST_FILENAME}.html -f
+    RewriteRule ^(.+)$ $1.html [L]
+</IfModule>
+
+# ── Cache Control ─────────────────────────────────────────────────────────────
+<IfModule mod_expires.c>
+    ExpiresActive On
+    # Static assets — long cache
+    ExpiresByType image/svg+xml          "access plus 1 year"
+    ExpiresByType image/png              "access plus 1 year"
+    ExpiresByType image/jpeg             "access plus 1 year"
+    ExpiresByType image/webp             "access plus 1 year"
+    ExpiresByType image/ico              "access plus 1 year"
+    ExpiresByType text/css               "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType application/json       "access plus 1 hour"
+    # HTML pages — short cache (content changes)
+    ExpiresByType text/html              "access plus 1 hour"
+</IfModule>
+
+# ── Security Headers ──────────────────────────────────────────────────────────
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# ── Gzip Compression ──────────────────────────────────────────────────────────
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# ── Custom 404 ────────────────────────────────────────────────────────────────
+ErrorDocument 404 /404.html

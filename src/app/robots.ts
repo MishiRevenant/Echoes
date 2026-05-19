@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
                 disallow: ['/api/', '/_next/'],
             },
         ],
-        sitemap: 'https://www.echoesoftheandes.com/sitemap.xml',
-        host: 'https://www.echoesoftheandes.com',
+        sitemap: 'https://echoesoftheandeslatam.com/sitemap.xml',
+        host: 'https://echoesoftheandeslatam.com',
     };
 }
