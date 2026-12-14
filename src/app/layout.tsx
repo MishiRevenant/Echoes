@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
-import Script from 'next/script';
 import './globals.css';
 import SeasonalTheme from '@/components/SeasonalTheme';
+import DomTranslateGuard from '@/components/DomTranslateGuard';
+import GoogleTranslate from '@/components/GoogleTranslate';
 
 /* ── Canonical domain — change if your domain is different ── */
 const SITE_URL = 'https://echoesoftheandeslatam.com';
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
         'Sacred Valley Peru',
         'Amazon rainforest Peru',
         'Lake Titicaca tours',
-        'Colca Canyon',
+        'Inca Trail treks',
         'Peru luxury travel agency',
         'best Peru travel company',
         'authentic Peru experiences',
@@ -60,9 +61,9 @@ export const metadata: Metadata = {
             'Bespoke luxury journeys through Peru — Machu Picchu, Sacred Valley, Amazon, Lake Titicaca. Curated itineraries, exclusive access, authentic encounters.',
         images: [
             {
-                url: `${SITE_URL}/og-image.jpg`,
-                width: 1200,
-                height: 630,
+                url: 'https://images.pexels.com/photos/2356059/pexels-photo-2356059.jpeg?auto=compress&w=1600',
+                width: 1600,
+                height: 1067,
                 alt: 'Echoes of the Andes — Luxury Peru Travel',
             },
         ],
@@ -73,7 +74,7 @@ export const metadata: Metadata = {
         title: 'Echoes of the Andes | Authentic Andean Luxury Experiences',
         description:
             'Bespoke luxury journeys through Peru — Machu Picchu, Sacred Valley, Amazon, Lake Titicaca.',
-        images: [`${SITE_URL}/og-image.jpg`],
+        images: ['https://images.pexels.com/photos/2356059/pexels-photo-2356059.jpeg?auto=compress&w=1600'],
         creator: '@echoesoftheandeslatam',
     },
 
@@ -161,24 +162,14 @@ export default function RootLayout({
                 <meta name="ICBM" content="-12.0464, -77.0428" />
             </head>
             <body className="antialiased">
+                {/* Protects React reconciliation against Google Translate <font> DOM mutations */}
+                <DomTranslateGuard />
+
                 {/* Seasonal theme injector — pure client-side, no backend needed */}
                 <SeasonalTheme />
 
-                {/* Hidden Google Translate element — controlled via googtrans cookie */}
-                <div id="google_translate_element" className="hidden" aria-hidden="true" />
-                <Script
-                    src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
-                    strategy="afterInteractive"
-                />
-                <Script id="gt-init" strategy="afterInteractive">{`
-                    function googleTranslateElementInit() {
-                        new google.translate.TranslateElement({
-                            pageLanguage: 'en',
-                            autoDisplay: false,
-                            layout: google.translate.TranslateElement.InlineLayout.SIMPLE
-                        }, 'google_translate_element');
-                    }
-                `}</Script>
+                {/* Single-mount isolated Google Translate container */}
+                <GoogleTranslate />
                 {children}
             </body>
         </html>

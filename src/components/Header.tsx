@@ -109,11 +109,11 @@ export default function Header() {
     };
 
     const headerBg = scrolled
-        ? 'bg-tierra/95 backdrop-blur-md shadow-md'
-        : 'bg-black/30 backdrop-blur-sm';
+        ? 'bg-[#2c221e]/95 backdrop-blur-md shadow-md'
+        : 'bg-gradient-to-b from-black/65 to-black/25 backdrop-blur-sm';
 
     const subNavBg = scrolled
-        ? 'bg-tierra/90 backdrop-blur-md'
+        ? 'bg-[#2c221e]/90 backdrop-blur-md'
         : 'bg-black/25 backdrop-blur-sm';
 
     /* Filter destinations and trips by search query */
@@ -140,10 +140,10 @@ export default function Header() {
             <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${headerBg}`}>
                 <div className="relative flex items-center justify-between px-6 md:px-10 h-16">
                     {/* LEFT : Search (desktop) | Hamburger (mobile) */}
-                    <div className="flex items-center gap-5">
+                    <div className="flex items-center gap-5 z-10">
                         {/* Hamburger – mobile only */}
                         <button
-                            className="md:hidden text-white p-1"
+                            className="md:hidden text-white p-1.5"
                             onClick={() => setMobileOpen(true)}
                             aria-label="Open menu"
                         >
@@ -151,7 +151,7 @@ export default function Header() {
                         </button>
                         {/* Search – desktop only */}
                         <button
-                            className="hidden md:flex items-center gap-2 text-white/80 hover:text-white transition-colors duration-300"
+                            className="hidden md:flex items-center gap-2.5 text-white/85 hover:text-white transition-colors duration-300 py-1.5 px-2"
                             onClick={() => setSearchOpen(true)}
                             aria-label="Open search"
                         >
@@ -182,17 +182,18 @@ export default function Header() {
                         </a>
                     </div>
 
-                    {/* RIGHT : Language | Account | Book */}
-                    <div className="flex items-center gap-4 md:gap-5">
-                        {/* Language dropdown – desktop only */}
-                        <div ref={langRef} className="hidden md:block relative">
+                    {/* RIGHT : Language Switcher (integrated on right) | Packages CTA */}
+                    <div className="flex items-center gap-3 md:gap-5 z-10">
+                        {/* Language dropdown – cleanly integrated on the right */}
+                        <div ref={langRef} className="relative">
                             <button
-                                className="flex items-center gap-1 text-white/80 hover:text-white transition-colors duration-300"
+                                className="flex items-center gap-1.5 text-white/85 hover:text-white border border-white/20 hover:border-white/45 px-2.5 py-1.5 transition-colors duration-300"
                                 onClick={() => setLangOpen(v => !v)}
                                 aria-label="Select language"
                             >
-                                <Globe size={12} strokeWidth={1.5} />
-                                <span className="text-[10px] tracking-[0.15em] uppercase">{currentLangLabel}</span>
+                                <Globe size={12} strokeWidth={1.5} className="text-[#CEAB83]" />
+                                <span className="hidden sm:inline text-[10px] tracking-[0.15em] uppercase">{currentLangLabel}</span>
+                                <span className="sm:hidden text-[10px] tracking-[0.15em] uppercase">{currentLang.split('-')[0]}</span>
                                 <motion.svg
                                     width="8" height="5" viewBox="0 0 8 5" fill="none"
                                     animate={{ rotate: langOpen ? 180 : 0 }}
@@ -223,7 +224,7 @@ export default function Header() {
                                                         : 'text-white/60 hover:text-white hover:bg-white/5'
                                                     }`}
                                             >
-                                                {lang.label}
+                                                <span>{lang.label}</span>
                                                 {currentLang === lang.gtCode && (
                                                     <span className="w-1 h-1 rounded-full bg-arcilla flex-shrink-0" />
                                                 )}
@@ -236,7 +237,7 @@ export default function Header() {
 
                         {/* Blogs – always visible */}
                         <a href="/blog" className="book-btn text-[9px] md:text-[10px] px-3 md:px-5 py-1.5 md:py-2">
-                            BLOGS
+                            <span>BLOGS</span>
                         </a>
                     </div>
                 </div>
@@ -260,7 +261,7 @@ export default function Header() {
                                         onClick={(e) => handleNavClick(link.href, e)}
                                     >
                                         <span className="text-white/40 group-hover:text-white/60 transition-colors">◆</span>
-                                        {link.label}
+                                        <span>{link.label}</span>
                                         {hasDropdown && (
                                             <ChevronDown size={10} strokeWidth={1.5} className={`transition-transform duration-200 ${isMenuOpen ? 'rotate-180' : ''}`} />
                                         )}
@@ -551,7 +552,7 @@ export default function Header() {
                                                             onClick={() => setLanguage(lang.gtCode)}
                                                             className={`block text-[10px] tracking-[0.15em] uppercase transition-colors duration-200 ${currentLang === lang.gtCode ? 'text-white' : 'text-white/40 hover:text-white/70'}`}
                                                         >
-                                                            {lang.label}
+                                                            <span>{lang.label}</span>
                                                         </button>
                                                     ))}
                                                 </div>

@@ -12,10 +12,8 @@ interface PageProps {
     params: { slug: string };
 }
 
-export const dynamicParams = false;
-
-export async function generateStaticParams() {
-    return destinations.map((d) => ({ slug: d.slug }));
+export function generateStaticParams() {
+    return destinations.map((dest) => ({ slug: dest.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

@@ -1,173 +1,210 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ArrowRight, Calendar, Clock } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import SafeImage from '@/components/SafeImage';
+import { blogArticles } from '@/data/blog';
 
 export const metadata: Metadata = {
-    title: 'Blog & Stories | Echoes of the Andes',
-    description: 'Travel stories, culture insights and destination guides from the heart of the Andes. Explore our blog for inspiration for your next Peruvian adventure.',
+    title: 'Journal & Stories | Echoes of the Andes',
+    description:
+        'Field notes, cultural essays, and practical travel guides from Cusco, Machu Picchu, the Sacred Valley, the Peruvian Amazon, and Lake Titicaca.',
 };
 
-const articles = [
-    {
-        id: 1,
-        slug: 'dawn-at-machu-picchu',
-        title: 'Dawn at Machu Picchu: A Guide to Sunrise Access',
-        category: 'Destinations',
-        date: 'March 28, 2026',
-        readTime: '6 min read',
-        excerpt: 'There is a very specific quality of light that touches Machu Picchu in the first hour after dawn — a golden silence that transforms the citadel into something even more extraordinary than the photographs suggest.',
-        image: 'https://images.pexels.com/photos/2356059/pexels-photo-2356059.jpeg?auto=compress&w=700',
-        featured: true,
-    },
-    {
-        id: 2,
-        slug: 'lima-gastronomy',
-        title: "Lima's New Wave Gastronomy: Beyond Ceviche",
-        category: 'Food & Culture',
-        date: 'March 15, 2026',
-        readTime: '8 min read',
-        excerpt: "Lima has long been celebrated as one of the world's great food capitals, but the city's culinary scene continues to reinvent itself at a dizzying pace. We explore what's next.",
-        image: 'https://images.pexels.com/photos/3483098/pexels-photo-3483098.jpeg?auto=compress&w=700',
-        featured: false,
-    },
-    {
-        id: 3,
-        slug: 'andean-condor-colca',
-        title: "The Andean Condor of Colca: Nature's Greatest Spectacle",
-        category: 'Wildlife',
-        date: 'March 5, 2026',
-        readTime: '5 min read',
-        excerpt: "At Cruz del Cóndor, 3,400 metres above sea level, we witness one of the planet's most breathtaking natural phenomena: the Andean condor riding thermal currents in absolute silence.",
-        image: 'https://images.pexels.com/photos/4388270/pexels-photo-4388270.jpeg?auto=compress&w=700',
-        featured: false,
-    },
-    {
-        id: 4,
-        slug: 'amazon-biodiversity',
-        title: "Into the Amazon: A Week in Peru's Biodiversity Hotspot",
-        category: 'Nature',
-        date: 'February 20, 2026',
-        readTime: '10 min read',
-        excerpt: 'The Peruvian Amazon holds more species per square kilometre than almost anywhere on Earth. Our naturalist guide shares the revelations of a week-long expedition into Madre de Dios.',
-        image: 'https://images.pexels.com/photos/3389029/pexels-photo-3389029.jpeg?auto=compress&w=700',
-        featured: false,
-    },
-    {
-        id: 5,
-        slug: 'titicaca-uros-islands',
-        title: 'Life on the Floating Islands of Lake Titicaca',
-        category: 'Culture',
-        date: 'February 8, 2026',
-        readTime: '7 min read',
-        excerpt: "The Uros people have built their entire world — homes, boats, even islands — from totora reeds. A visit to Titicaca is not just a landscape; it's a lesson in human ingenuity and resilience.",
-        image: 'https://images.pexels.com/photos/4388167/pexels-photo-4388167.jpeg?auto=compress&w=700',
-        featured: false,
-    },
-    {
-        id: 6,
-        slug: 'nazca-lines-mystery',
-        title: 'The Nazca Lines: Decoding the Desert Canvas',
-        category: 'History',
-        date: 'January 25, 2026',
-        readTime: '9 min read',
-        excerpt: 'Seen from the air, the Nazca Lines are unmistakable — enormous geoglyphs etched into the desert plain. Yet their purpose, after a century of study, remains beautifully, stubbornly mysterious.',
-        image: 'https://images.pexels.com/photos/5858240/pexels-photo-5858240.jpeg?auto=compress&w=700',
-        featured: false,
-    },
-];
-
-const featured = articles.find(a => a.featured)!;
-const rest = articles.filter(a => !a.featured);
-
 export default function BlogPage() {
+    const featured = blogArticles.find((a) => a.featured) ?? blogArticles[0];
+    const rest = blogArticles.filter((a) => a.slug !== featured.slug);
+
     return (
-        <main>
+        <main className="bg-crema text-tierra">
             <Header />
 
-            {/* Hero */}
-            <section className="relative h-[45vh] min-h-[320px] flex items-end overflow-hidden" style={{ backgroundColor: '#41452B' }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+            {/* ── Editorial Hero ── */}
+            <section className="relative min-h-[54vh] md:h-[60vh] bg-[#2c221e] flex items-end overflow-hidden">
+                <SafeImage
                     src="https://images.pexels.com/photos/2356053/pexels-photo-2356053.jpeg?auto=compress&w=1400"
-                    alt="Blog hero"
-                    className="absolute inset-0 w-full h-full object-cover opacity-30"
+                    alt="Andean peaks and highland trails in Peru"
+                    loading="eager"
+                    className="absolute inset-0 w-full h-full object-cover opacity-55"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-bosque via-bosque/60 to-transparent" />
-                <div className="relative z-10 max-w-[1200px] mx-auto px-8 pb-16">
-                    <p className="text-ocaso text-[10px] tracking-[0.3em] uppercase mb-3">Stories &amp; Insights</p>
-                    <h1 className="font-display text-4xl md:text-6xl font-semibold text-white tracking-wider">
-                        THE BLOG
+                <div className="absolute inset-0 bg-gradient-to-t from-[#2c221e] via-[#2c221e]/55 to-black/35 pointer-events-none" />
+                <div className="relative z-10 w-full max-w-[1200px] mx-auto px-6 md:px-8 pb-12 md:pb-16 pt-36">
+                    <nav aria-label="Breadcrumb" className="text-[10px] tracking-[0.2em] uppercase text-white/70 mb-5">
+                        <Link href="/" className="hover:text-white transition-colors">
+                            Home
+                        </Link>
+                        <span className="mx-2">/</span>
+                        <span className="text-white">Blog</span>
+                    </nav>
+                    <p className="text-[10px] tracking-[0.3em] uppercase text-[#CEAB83] mb-3">
+                        Stories &amp; Field Notes
+                    </p>
+                    <h1 className="font-display text-4xl md:text-6xl font-semibold text-white tracking-wider leading-tight">
+                        ANDEAN JOURNAL
                     </h1>
-                    <div className="mt-4 h-px w-16 bg-ocaso" />
+                    <div className="mt-4 h-px w-16 bg-[#8b4c39]" />
+                    <p className="mt-5 text-white/80 max-w-2xl text-base md:text-lg font-light leading-relaxed">
+                        Dispatches from our guides across Machu Picchu, the Sacred Valley, Madre de Dios, Lake Titicaca, and Lima — written to help you travel with deeper context.
+                    </p>
                 </div>
             </section>
 
-            {/* Featured Article */}
-            <section className="pt-16 pb-10" style={{ backgroundColor: '#41452B' }}>
+            {/* ── Featured Lead Story ── */}
+            <section className="bg-crema pt-16 md:pt-20 pb-8">
                 <div className="max-w-[1200px] mx-auto px-6 md:px-8">
-                    <p className="text-[10px] tracking-[0.3em] uppercase text-ocaso mb-8">Featured Story</p>
-                    <article className="group grid grid-cols-1 lg:grid-cols-2 gap-0 shadow-lg hover:shadow-2xl transition-shadow duration-500" style={{ backgroundColor: '#2d3020' }}>
-                        <div className="relative h-72 lg:h-auto overflow-hidden">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
+                    <p className="overline-text mb-6">Featured Dispatch</p>
+                    <article className="group bg-white border border-tierra/10 shadow-sm hover:shadow-xl transition-all duration-500 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
+                        <Link
+                            href={`/blog/${featured.slug}`}
+                            className="lg:col-span-7 relative min-h-[280px] md:min-h-[380px] overflow-hidden bg-[#2c221e] block"
+                            aria-label={featured.title}
+                        >
+                            <SafeImage
                                 src={featured.image}
                                 alt={featured.title}
-                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                             />
-                        </div>
-                        <div className="p-8 lg:p-12 flex flex-col justify-center">
-                            <span className="text-[9px] tracking-[0.25em] uppercase text-ocaso mb-3">{featured.category}</span>
-                            <h2 className="font-display text-2xl md:text-3xl font-semibold text-white leading-snug mb-4">
-                                {featured.title}
-                            </h2>
-                            <p className="text-white/60 text-sm leading-relaxed font-light mb-6">{featured.excerpt}</p>
-                            <div className="flex items-center gap-4 text-[10px] text-white/30 mb-8">
-                                <span>{featured.date}</span>
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent pointer-events-none" />
+                            <span className="absolute top-4 left-4 bg-[#8b4c39] text-white text-[9px] tracking-[0.22em] uppercase px-3 py-1">
+                                {featured.category}
+                            </span>
+                        </Link>
+
+                        <div className="lg:col-span-5 p-8 md:p-10 lg:p-12 flex flex-col justify-center">
+                            <div className="flex items-center gap-4 text-[11px] text-tierra/55 tracking-wide mb-4">
+                                <span className="inline-flex items-center gap-1.5">
+                                    <Calendar size={12} strokeWidth={1.5} className="text-[#8b4c39]" />
+                                    {featured.date}
+                                </span>
                                 <span>·</span>
-                                <span>{featured.readTime}</span>
+                                <span className="inline-flex items-center gap-1.5">
+                                    <Clock size={12} strokeWidth={1.5} className="text-[#8b4c39]" />
+                                    {featured.readTime}
+                                </span>
                             </div>
-                            <a href={`/blog/${featured.slug}`} className="text-[11px] tracking-[0.25em] uppercase border-b border-ocaso pb-0.5 hover:border-ocaso/60 text-ocaso transition-colors duration-300 cursor-pointer inline-block w-fit">
-                                READ STORY
-                            </a>
+
+                            <h2 className="font-display text-3xl md:text-4xl font-semibold text-[#2c221e] leading-tight group-hover:text-[#8b4c39] transition-colors">
+                                <Link href={`/blog/${featured.slug}`}>{featured.title}</Link>
+                            </h2>
+
+                            <div className="my-4 h-px w-12 bg-[#8b4c39]" />
+
+                            <p className="text-tierra-light text-[15px] leading-relaxed font-light mb-8">
+                                {featured.excerpt}
+                            </p>
+
+                            <Link
+                                href={`/blog/${featured.slug}`}
+                                className="inline-flex items-center gap-2 bg-[#2c221e] hover:bg-[#8b4c39] text-white text-[10px] tracking-[0.25em] uppercase px-6 py-3.5 transition-colors duration-300 w-fit"
+                            >
+                                <span>Read Full Story</span>
+                                <ArrowRight size={12} strokeWidth={1.6} />
+                            </Link>
                         </div>
                     </article>
                 </div>
             </section>
 
-            {/* Article Grid */}
-            <section className="pb-20 pt-8" style={{ backgroundColor: '#41452B' }}>
+            {/* ── All Articles Editorial Grid ── */}
+            <section className="bg-crema pt-10 pb-24">
                 <div className="max-w-[1200px] mx-auto px-6 md:px-8">
-                    <p className="text-[10px] tracking-[0.3em] uppercase text-ocaso mb-8">More Stories</p>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                    <div className="flex items-end justify-between gap-4 mb-10">
+                        <div>
+                            <p className="overline-text mb-2">Recent Articles</p>
+                            <h2 className="section-title !text-3xl md:!text-4xl">LATEST STORIES</h2>
+                        </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                         {rest.map((article) => (
-                            <article key={article.id} className="group shadow-sm hover:shadow-md transition-shadow duration-400" style={{ backgroundColor: '#2d3020' }}>
-                                <div className="relative h-48 overflow-hidden">
-                                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                                    <img
+                            <article
+                                key={article.slug}
+                                className="group bg-white border border-tierra/10 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col"
+                            >
+                                <Link
+                                    href={`/blog/${article.slug}`}
+                                    className="relative aspect-[16/10] overflow-hidden bg-[#2c221e] block"
+                                    aria-label={article.title}
+                                >
+                                    <SafeImage
                                         src={article.image}
                                         alt={article.title}
                                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                                     />
-                                    <span className="absolute top-3 left-3 text-[8px] tracking-[0.2em] uppercase bg-bosque/90 text-white px-2.5 py-1">
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent pointer-events-none" />
+                                    <span className="absolute top-3.5 left-3.5 bg-[#2c221e]/85 backdrop-blur-sm text-[#F5EDE0] border border-white/15 text-[9px] tracking-[0.2em] uppercase px-3 py-1">
                                         {article.category}
                                     </span>
-                                </div>
-                                <div className="p-6">
-                                    <h3 className="font-display text-lg font-semibold text-white leading-snug mb-3 group-hover:text-ocaso transition-colors duration-300">
-                                        {article.title}
+                                </Link>
+
+                                <div className="p-6 md:p-7 flex flex-col flex-1">
+                                    <div className="flex items-center gap-3 text-[11px] text-tierra/55 mb-3">
+                                        <span className="inline-flex items-center gap-1">
+                                            <Calendar size={11} strokeWidth={1.5} className="text-[#8b4c39]" />
+                                            {article.date}
+                                        </span>
+                                        <span>·</span>
+                                        <span className="inline-flex items-center gap-1">
+                                            <Clock size={11} strokeWidth={1.5} className="text-[#8b4c39]" />
+                                            {article.readTime}
+                                        </span>
+                                    </div>
+
+                                    <h3 className="font-display text-2xl font-semibold text-[#2c221e] leading-snug group-hover:text-[#8b4c39] transition-colors">
+                                        <Link href={`/blog/${article.slug}`}>{article.title}</Link>
                                     </h3>
-                                    <p className="text-white/50 text-xs leading-relaxed font-light mb-4 line-clamp-3">
+
+                                    <p className="mt-3 text-sm text-tierra-light font-light leading-relaxed line-clamp-3 mb-6">
                                         {article.excerpt}
                                     </p>
-                                    <div className="flex items-center justify-between">
-                                        <span className="text-[9px] text-white/30 tracking-wide">{article.date} · {article.readTime}</span>
-                                        <a href={`/blog/${article.slug}`} className="text-[9px] tracking-[0.2em] uppercase text-ocaso border-b border-ocaso/40 hover:border-ocaso pb-0.5 transition-colors duration-300">
-                                            Read
-                                        </a>
+
+                                    <div className="mt-auto pt-4 border-t border-tierra/10 flex items-center justify-between">
+                                        <Link
+                                            href={`/blog/${article.slug}`}
+                                            className="inline-flex items-center gap-1.5 text-[10px] tracking-[0.24em] uppercase text-[#8b4c39] group-hover:text-[#2c221e] transition-colors font-medium"
+                                        >
+                                            <span>Read Article</span>
+                                            <ArrowRight
+                                                size={12}
+                                                strokeWidth={1.6}
+                                                className="transition-transform group-hover:translate-x-1"
+                                            />
+                                        </Link>
                                     </div>
                                 </div>
                             </article>
                         ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* ── Editorial Closing CTA ── */}
+            <section className="bg-[#2c221e] py-20 text-center border-t border-white/10">
+                <div className="max-w-2xl mx-auto px-6">
+                    <p className="text-[10px] tracking-[0.3em] uppercase text-[#CEAB83] mb-3">
+                        From Story to Expedition
+                    </p>
+                    <h2 className="font-display text-3xl md:text-5xl font-semibold text-white tracking-wider">
+                        TURN INSPIRATION INTO YOUR JOURNEY
+                    </h2>
+                    <div className="mt-4 h-px w-16 bg-[#8b4c39] mx-auto" />
+                    <p className="mt-5 text-white/70 font-light text-sm md:text-base leading-relaxed">
+                        Explore our six day-by-day Peruvian packages or browse our five official regions across the Andes, Amazon, and Pacific coast.
+                    </p>
+                    <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <Link
+                            href="/packages"
+                            className="w-full sm:w-auto bg-[#8b4c39] hover:bg-[#a35b46] text-white text-[10px] tracking-[0.25em] uppercase px-8 py-4 transition-colors duration-300"
+                        >
+                            View Official Packages
+                        </Link>
+                        <Link
+                            href="/destinations"
+                            className="w-full sm:w-auto border border-white/45 hover:bg-white text-white hover:text-[#2c221e] text-[10px] tracking-[0.25em] uppercase px-8 py-4 transition-colors duration-300"
+                        >
+                            Explore Destinations
+                        </Link>
                     </div>
                 </div>
             </section>
