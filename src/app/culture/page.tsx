@@ -15,7 +15,7 @@ const topics = [
         body: 'At its peak, the Inca Empire — Tawantinsuyu, "the four regions" — stretched from modern Colombia to Chile. Its engineering, agricultural terracing and astronomical knowledge continue to inspire wonder. Most of our itineraries begin in Cusco, the empire\'s ancient capital.',
         image: 'https://images.pexels.com/photos/2356059/pexels-photo-2356059.jpeg?auto=compress&w=700',
         facts: ['Over 40,000 km of road network', 'No written language — oral & knot-based record-keeping', '12 million citizens at its height'],
-        link: '/destinations',
+        link: '/destinations/cusco',
     },
     {
         id: 'traditions',
@@ -23,8 +23,8 @@ const topics = [
         title: 'Andean Traditions Today',
         body: 'The mountains of Peru are not a museum — they are alive. From the weaving cooperatives of Taquile to the Quechua-speaking communities of the Sacred Valley, indigenous traditions thrive in remarkable continuity with the past.',
         image: 'https://images.pexels.com/photos/2356045/pexels-photo-2356045.jpeg?auto=compress&w=700',
-        facts: ['Quechua spoken by 8+ million people', 'UNESCO-recognised textile traditions', 'Inti Raymi festival celebrated annually since 1944'],
-        link: '/experiences',
+        facts: ['Quechua spoken by 8+ million people', 'UNESCO-recognised textile traditions', 'Uros & Taquile living communities on Lake Titicaca'],
+        link: '/destinations/puno',
     },
     {
         id: 'gastronomy',
@@ -33,16 +33,16 @@ const topics = [
         body: 'Peruvian cuisine is recognised by UNESCO as Intangible Cultural Heritage. The country possesses over 4,000 native potato varieties, 55 varieties of corn and ingredients still harvested in the same way they were 3,000 years ago.',
         image: 'https://images.pexels.com/photos/3483098/pexels-photo-3483098.jpeg?auto=compress&w=700',
         facts: ['Lima named Best Culinary Destination (2012–2023)', 'Ceviche: UNESCO Intangible Heritage', 'Three biodiversity zones in one country'],
-        link: '/experiences',
+        link: '/destinations/lima',
     },
     {
         id: 'archaeology',
         overline: 'Archaeology',
         title: 'Beyond Machu Picchu',
-        body: 'Peru is home to over 100 major archaeological sites beyond Machu Picchu — from the mysterious Nazca Lines to the mud-walled city of Chan Chan, the largest pre-Columbian city in South America. Each site unlocks a different chapter of human history.',
+        body: 'Beyond the iconic citadel of Machu Picchu, the Andes preserve extraordinary Inca engineering—from the megalithic walls of Sacsayhuamán and the pink-granite temples of Pisac to Wiñay Wayna along the Inca Trail and Raqchi on the Altiplano.',
         image: 'https://images.pexels.com/photos/5858240/pexels-photo-5858240.jpeg?auto=compress&w=700',
-        facts: ['Chan Chan: 20 km² UNESCO World Heritage site', 'Nazca Lines: over 800 geoglyphs', 'Huaca de la Luna: 1,500-year-old murals'],
-        link: '/destinations',
+        facts: ['Wiñay Wayna: cloud-forest Inca terraces', 'Sacsayhuamán: megalithic stonework above Cusco', 'Moray & Maras: Inca agricultural & salt engineering'],
+        link: '/destinations/machu-picchu',
     },
 ];
 

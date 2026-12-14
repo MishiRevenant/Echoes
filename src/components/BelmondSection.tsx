@@ -19,6 +19,7 @@ const slides = [
             'Every dawn over the citadel is an echo that resonates between the mountains, reminding us that this territory is alive and breathes alongside us.',
         ],
         cta: 'EXPLORE MACHU PICCHU',
+        href: '/destinations/machu-picchu',
     },
     {
         type: 'image' as const,
@@ -31,18 +32,20 @@ const slides = [
             'Here time flows differently. The colours of the textiles, the scent of damp earth and the sound of the quena wrap you in an experience that does not end when you return home.',
         ],
         cta: 'EXPLORE THE SACRED VALLEY',
+        href: '/destinations/cusco',
     },
     {
         type: 'video' as const,
         src: 'https://videos.pexels.com/video-files/3571264/3571264-hd_1920_1080_30fps.mp4',
-        alt: 'Colca Canyon',
-        overline: 'AREQUIPA & COLCA',
-        heading: 'THE WORLD\'S\nDEEPEST\nCANYON',
+        alt: 'Rainbow Mountain and High Andes',
+        overline: 'HIGH ANDES & VINICUNCA',
+        heading: 'THE PAINTED\nPEAKS OF\nTHE ANDES',
         body: [
-            'Colca Canyon, home of the majestic Andean condor, invites you to contemplate landscapes of a scale that defies imagination.',
-            'From the Cruz del Cóndor viewpoints, watch these birds with 3-metre wingspans soar on thermal currents in absolute silence.',
+            'High above the Cusco region at 5,036 metres, Rainbow Mountain reveals mineral-striped ridges shaped over millennia across the Andean cordillera.',
+            'Pair high-altitude day hikes with mountain biking through Moray and Maras on our active Sacred Valley & Machu Picchu adventures.',
         ],
-        cta: 'EXPLORE COLCA CANYON',
+        cta: 'EXPLORE CUSCO & RAINBOW MOUNTAIN',
+        href: '/destinations/cusco',
     },
     {
         type: 'video' as const,
@@ -51,10 +54,11 @@ const slides = [
         overline: 'AMAZON RAINFOREST',
         heading: 'THE AMAZON,\nLUNG OF\nTHE WORLD',
         body: [
-            'Peru is home to one of the most biodiverse portions of the Amazon basin. Sustainable lodges in Madre de Dios or Loreto connect you with this unique ecosystem.',
-            'Night tours, birdwatching and encounters with indigenous communities turn every day into a transformative learning experience.',
+            'Peru is home to one of the most biodiverse portions of the Amazon basin. Sustainable lodges in Puerto Maldonado connect you with oxbow lakes, macaws, and giant river otters.',
+            'Guided forest hikes, canoe excursions and encounters with wild biodiversity turn every day into a transformative learning experience.',
         ],
         cta: 'EXPLORE THE AMAZON',
+        href: '/destinations/amazon',
     },
     {
         type: 'image' as const,
@@ -63,10 +67,11 @@ const slides = [
         overline: 'PUNO & LAKE TITICACA',
         heading: 'THE WORLD\'S\nHIGHEST\nNAVIGABLE LAKE',
         body: [
-            'At 3,812 m above sea level, Lake Titicaca is the cradle of Andean civilisation. The floating islands of the Uros and Taquile Island preserve traditions dating back centuries.',
+            'At 3,830 m above sea level, Lake Titicaca is the cradle of Andean civilisation. The floating islands of the Uros and Taquile Island preserve traditions dating back centuries.',
             'Sailing its blue waters in the golden light of the altiplano is an experience that stays with you forever.',
         ],
         cta: 'EXPLORE LAKE TITICACA',
+        href: '/destinations/puno',
     },
     {
         type: 'video' as const,
@@ -76,9 +81,10 @@ const slides = [
         heading: 'LIMA,\nGASTRONOMIC\nCAPITAL',
         body: [
             'Lima is not just a gateway to Peru — it is a destination in its own right. Its world-renowned culinary scene fuses Andean, Amazonian and coastal traditions.',
-            'From colonial Miraflores to the art and gastronomy circuit of Barranco, Lima is the city where echoes of the past meet the creativity of the present.',
+            'From coastal Miraflores to historic Plaza Mayor, Lima is the city where echoes of the past meet the creativity of the present.',
         ],
         cta: 'EXPLORE LIMA',
+        href: '/destinations/lima',
     },
 ];
 
@@ -246,7 +252,7 @@ export default function BelmondSection() {
                                     ))}
                                 </div>
 
-                                <a href="/destinations" className="cta-link mt-2">
+                                <a href={slide.href} className="cta-link mt-2">
                                     {slide.cta}
                                 </a>
                             </motion.div>

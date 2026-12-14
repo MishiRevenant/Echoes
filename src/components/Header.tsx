@@ -2,17 +2,18 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, User, Globe, X, Menu, ArrowRight } from 'lucide-react';
+import { Search, Globe, X, Menu, ArrowRight, ChevronDown } from 'lucide-react';
 import { destinations } from '@/data/destinations';
+import { trips } from '@/data/trips';
 
 /* ── Nav links with routing targets ─────────────────────── */
 const navLinks = [
-    { label: 'DESTINATIONS', href: '/destinations' },
+    { label: 'DESTINATIONS', href: '/destinations', dropdown: 'destinations' as const },
     { label: 'EXPERIENCES', href: '/experiences' },
-    { label: 'PACKAGES', href: '/packages' },
+    { label: 'PACKAGES', href: '/packages', dropdown: 'packages' as const },
     { label: 'CULTURE & HERITAGE', href: '/culture' },
     { label: 'BLOG', href: '/blog' },
-    { label: 'MAP', href: '#map-section' },
+    { label: 'MAP', href: '/#map-section' },
     { label: 'CONTACT', href: '/contact' },
 ];
 
@@ -54,6 +55,8 @@ export default function Header() {
     const [searchQuery, setSearchQuery] = useState('');
     const [langOpen, setLangOpen] = useState(false);
     const [mobileLangOpen, setMobileLangOpen] = useState(false);
+    const [openMenu, setOpenMenu] = useState<'destinations' | 'packages' | null>(null);
+    const [mobileSub, setMobileSub] = useState<'destinations' | 'packages' | null>(null);
     const [currentLang, setCurrentLang] = useState('en');
     const [logoLoaded, setLogoLoaded] = useState(false);
     const searchInputRef = useRef<HTMLInputElement>(null);
@@ -93,11 +96,15 @@ export default function Header() {
     }, []);
 
     const handleNavClick = (href: string, e: React.MouseEvent) => {
-        if (href.startsWith('#')) {
-            e.preventDefault();
-            const el = document.getElementById(href.slice(1));
-            el?.scrollIntoView({ behavior: 'smooth' });
+        if (href.startsWith('/#') || href.startsWith('#')) {
+            const id = href.replace(/^\/?#/, '');
+            const el = document.getElementById(id);
+            if (el) {
+                e.preventDefault();
+                el.scrollIntoView({ behavior: 'smooth' });
+            }
         }
+        setOpenMenu(null);
         setMobileOpen(false);
     };
 
@@ -109,12 +116,19 @@ export default function Header() {
         ? 'bg-tierra/90 backdrop-blur-md'
         : 'bg-black/25 backdrop-blur-sm';
 
-    /* Filter destinations by search query */
-    const searchResults = searchQuery.trim().length > 0
+    /* Filter destinations and trips by search query */
+    const q = searchQuery.trim().toLowerCase();
+    const searchDestResults = q.length > 0
         ? destinations.filter(d =>
-            d.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            d.region.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            d.tagline.toLowerCase().includes(searchQuery.toLowerCase())
+            d.name.toLowerCase().includes(q) ||
+            d.region.toLowerCase().includes(q) ||
+            d.tagline.toLowerCase().includes(q)
+        )
+        : [];
+    const searchTripResults = q.length > 0
+        ? trips.filter(t =>
+            t.title.toLowerCase().includes(q) ||
+            t.subtitle.toLowerCase().includes(q)
         )
         : [];
 
@@ -230,18 +244,67 @@ export default function Header() {
                 {/* ── Sub Navigation (desktop) ── */}
                 <nav className={`hidden md:block transition-all duration-500 ${subNavBg} border-t border-white/10`}>
                     <ul className="flex items-center justify-center gap-5 lg:gap-6 py-3">
-                        {navLinks.map((link) => (
-                            <li key={link.label}>
-                                <a
-                                    href={link.href}
-                                    className="nav-link flex items-center gap-2 group"
-                                    onClick={(e) => handleNavClick(link.href, e)}
+                        {navLinks.map((link) => {
+                            const hasDropdown = Boolean(link.dropdown);
+                            const isMenuOpen = hasDropdown && openMenu === link.dropdown;
+                            return (
+                                <li
+                                    key={link.label}
+                                    className="relative"
+                                    onMouseEnter={() => link.dropdown && setOpenMenu(link.dropdown)}
+                                    onMouseLeave={() => link.dropdown && setOpenMenu(null)}
                                 >
-                                    <span className="text-white/40 group-hover:text-white/60 transition-colors">◆</span>
-                                    {link.label}
-                                </a>
-                            </li>
-                        ))}
+                                    <a
+                                        href={link.href}
+                                        className="nav-link flex items-center gap-2 group"
+                                        onClick={(e) => handleNavClick(link.href, e)}
+                                    >
+                                        <span className="text-white/40 group-hover:text-white/60 transition-colors">◆</span>
+                                        {link.label}
+                                        {hasDropdown && (
+                                            <ChevronDown size={10} strokeWidth={1.5} className={`transition-transform duration-200 ${isMenuOpen ? 'rotate-180' : ''}`} />
+                                        )}
+                                    </a>
+
+                                    {isMenuOpen && link.dropdown === 'destinations' && (
+                                        <div className="absolute left-0 top-full pt-3 z-[200]">
+                                            <ul className="bg-tierra/95 backdrop-blur-md border border-white/10 shadow-2xl min-w-[240px] py-2">
+                                                {destinations.map((dest) => (
+                                                    <li key={dest.slug}>
+                                                        <a
+                                                            href={`/destinations/${dest.slug}`}
+                                                            onClick={() => setOpenMenu(null)}
+                                                            className="block px-5 py-2.5 text-[10px] tracking-[0.15em] uppercase text-white/75 hover:text-white hover:bg-white/5 transition-colors"
+                                                        >
+                                                            {dest.name}
+                                                        </a>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    )}
+
+                                    {isMenuOpen && link.dropdown === 'packages' && (
+                                        <div className="absolute left-0 top-full pt-3 z-[200]">
+                                            <ul className="bg-tierra/95 backdrop-blur-md border border-white/10 shadow-2xl min-w-[300px] py-2">
+                                                {trips.map((trip) => (
+                                                    <li key={trip.slug}>
+                                                        <a
+                                                            href={`/packages/${trip.slug}`}
+                                                            onClick={() => setOpenMenu(null)}
+                                                            className="flex items-center justify-between gap-4 px-5 py-2.5 text-[10px] tracking-[0.12em] uppercase text-white/75 hover:text-white hover:bg-white/5 transition-colors"
+                                                        >
+                                                            <span className="truncate">{trip.title}</span>
+                                                            <span className="text-ocaso/80 shrink-0">{trip.durationDays}D</span>
+                                                        </a>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    )}
+                                </li>
+                            );
+                        })}
                     </ul>
                 </nav>
             </header>
@@ -279,15 +342,15 @@ export default function Header() {
 
                             {/* Results */}
                             <AnimatePresence>
-                                {searchResults.length > 0 && (
+                                {(searchDestResults.length > 0 || searchTripResults.length > 0) && (
                                     <motion.ul
                                         initial={{ opacity: 0 }}
                                         animate={{ opacity: 1 }}
                                         exit={{ opacity: 0 }}
-                                        className="mt-4 space-y-1"
+                                        className="mt-4 space-y-1 max-h-[60vh] overflow-y-auto"
                                     >
-                                        {searchResults.map(dest => (
-                                            <li key={dest.id}>
+                                        {searchDestResults.map(dest => (
+                                            <li key={`dest-${dest.slug}`}>
                                                 <a
                                                     href={`/destinations/${dest.slug}`}
                                                     className="flex items-center justify-between px-3 py-3 group hover:bg-white/5 transition-colors duration-200 rounded-sm"
@@ -297,7 +360,24 @@ export default function Header() {
                                                         <p className="text-white text-xs tracking-[0.15em] uppercase group-hover:text-arcilla transition-colors duration-200">
                                                             {dest.name}
                                                         </p>
-                                                        <p className="text-white/40 text-[10px] mt-0.5">{dest.region}</p>
+                                                        <p className="text-white/40 text-[10px] mt-0.5">Destination · {dest.region}</p>
+                                                    </div>
+                                                    <ArrowRight size={12} strokeWidth={1.5} className="text-white/30 group-hover:text-arcilla transition-colors duration-200" />
+                                                </a>
+                                            </li>
+                                        ))}
+                                        {searchTripResults.map(trip => (
+                                            <li key={`trip-${trip.slug}`}>
+                                                <a
+                                                    href={`/packages/${trip.slug}`}
+                                                    className="flex items-center justify-between px-3 py-3 group hover:bg-white/5 transition-colors duration-200 rounded-sm"
+                                                    onClick={() => setSearchOpen(false)}
+                                                >
+                                                    <div>
+                                                        <p className="text-white text-xs tracking-[0.15em] uppercase group-hover:text-arcilla transition-colors duration-200">
+                                                            {trip.title}
+                                                        </p>
+                                                        <p className="text-white/40 text-[10px] mt-0.5">Package · {trip.durationDays} Days · ${trip.priceUsd.toLocaleString('en-US')} USD</p>
                                                     </div>
                                                     <ArrowRight size={12} strokeWidth={1.5} className="text-white/30 group-hover:text-arcilla transition-colors duration-200" />
                                                 </a>
@@ -305,13 +385,13 @@ export default function Header() {
                                         ))}
                                     </motion.ul>
                                 )}
-                                {searchQuery.trim().length > 0 && searchResults.length === 0 && (
+                                {searchQuery.trim().length > 0 && searchDestResults.length === 0 && searchTripResults.length === 0 && (
                                     <motion.p
                                         initial={{ opacity: 0 }}
                                         animate={{ opacity: 1 }}
                                         className="mt-6 text-center text-white/30 text-xs tracking-[0.15em]"
                                     >
-                                        No destinations found
+                                        No destinations or packages found
                                     </motion.p>
                                 )}
                                 {searchQuery.trim().length === 0 && (
@@ -320,7 +400,7 @@ export default function Header() {
                                         animate={{ opacity: 1 }}
                                         className="mt-6 text-white/20 text-[10px] tracking-[0.2em] uppercase"
                                     >
-                                        Try: Machu Picchu, Lima, Amazon…
+                                        Try: Machu Picchu, Inca Trail, Amazon, Titicaca…
                                     </motion.p>
                                 )}
                             </AnimatePresence>
@@ -369,7 +449,7 @@ export default function Header() {
 
                             {/* Nav Links */}
                             <nav className="flex-1 overflow-y-auto px-6 py-8">
-                                <ul className="space-y-6">
+                                <ul className="space-y-5">
                                     {navLinks.map((link, i) => (
                                         <motion.li
                                             key={link.label}
@@ -377,13 +457,55 @@ export default function Header() {
                                             animate={{ opacity: 1, x: 0 }}
                                             transition={{ delay: 0.1 + i * 0.05 }}
                                         >
-                                            <a
-                                                href={link.href}
-                                                className="text-white/80 hover:text-white text-xs tracking-[0.2em] uppercase transition-colors duration-300"
-                                                onClick={(e) => handleNavClick(link.href, e)}
-                                            >
-                                                {link.label}
-                                            </a>
+                                            <div className="flex items-center justify-between">
+                                                <a
+                                                    href={link.href}
+                                                    className="text-white/80 hover:text-white text-xs tracking-[0.2em] uppercase transition-colors duration-300"
+                                                    onClick={(e) => handleNavClick(link.href, e)}
+                                                >
+                                                    {link.label}
+                                                </a>
+                                                {link.dropdown && (
+                                                    <button
+                                                        type="button"
+                                                        aria-label={`Toggle ${link.label} submenu`}
+                                                        onClick={() => setMobileSub(prev => (prev === link.dropdown ? null : link.dropdown!))}
+                                                        className="p-1 text-white/50 hover:text-white"
+                                                    >
+                                                        <ChevronDown size={14} className={`transition-transform ${mobileSub === link.dropdown ? 'rotate-180' : ''}`} />
+                                                    </button>
+                                                )}
+                                            </div>
+                                            {link.dropdown === 'destinations' && mobileSub === 'destinations' && (
+                                                <ul className="mt-3 pl-4 space-y-2.5 border-l border-white/15">
+                                                    {destinations.map((dest) => (
+                                                        <li key={dest.slug}>
+                                                            <a
+                                                                href={`/destinations/${dest.slug}`}
+                                                                onClick={() => setMobileOpen(false)}
+                                                                className="block text-[11px] text-white/60 hover:text-ocaso transition-colors"
+                                                            >
+                                                                {dest.name}
+                                                            </a>
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            )}
+                                            {link.dropdown === 'packages' && mobileSub === 'packages' && (
+                                                <ul className="mt-3 pl-4 space-y-2.5 border-l border-white/15">
+                                                    {trips.map((trip) => (
+                                                        <li key={trip.slug}>
+                                                            <a
+                                                                href={`/packages/${trip.slug}`}
+                                                                onClick={() => setMobileOpen(false)}
+                                                                className="block text-[11px] text-white/60 hover:text-ocaso transition-colors"
+                                                            >
+                                                                {trip.title}
+                                                            </a>
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            )}
                                         </motion.li>
                                     ))}
                                 </ul>

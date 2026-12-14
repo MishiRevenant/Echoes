@@ -14,47 +14,59 @@ const experienceCategories = [
         icon: '◆',
         image: 'https://images.pexels.com/photos/2356053/pexels-photo-2356053.jpeg?auto=compress&w=700',
         description: 'Multi-day treks through cloud forests, Andean passes and ancient Inca trails. From the classic Inca Trail to the remote Salkantay route, our guides ensure a safe and extraordinary journey.',
-        experiences: ['Inca Trail to Machu Picchu', 'Salkantay Trek', 'Condor\'s Cross Hike', 'Huaraz Glacier Walking'],
+        experiences: ['Classic 4-Day Inca Trail from Km 82', 'Short 2-Day Inca Trail from Km 104', 'Rainbow Mountain (5,036 m) Hike', 'Sacred Valley Downhill Mountain Biking'],
+        href: '/packages/classic-4-day-inca-trail-hike-to-machu-picchu',
+        ctaLabel: 'VIEW INCA TRAIL',
     },
     {
         id: 'culture',
         title: 'Cultural Immersions',
         icon: '◆',
         image: 'https://images.pexels.com/photos/2356045/pexels-photo-2356045.jpeg?auto=compress&w=700',
-        description: 'Connect with living Andean traditions through private access to ceremonies, artisan workshops and community homestays that go far beyond the typical tourist experience.',
-        experiences: ['Inti Raymi Festival access', 'Weaving workshop with Taquile families', 'Shamanic ceremony', 'Private archaeological tours'],
+        description: 'Connect with living Andean traditions through Quechua weaving communities, Sacred Valley archaeological complexes, and timeless Lake Titicaca island life.',
+        experiences: ['Chinchero Quechua weaving demonstration', 'Taquile Island knitting traditions', 'Uros Floating Reed Islands visit', 'Cusco & Qoricancha guided walk'],
+        href: '/destinations/puno',
+        ctaLabel: 'EXPLORE TITICACA & CULTURE',
     },
     {
         id: 'gastronomy',
-        title: 'Gastronomy & Wine',
+        title: 'Gastronomy & Local Markets',
         icon: '◆',
         image: 'https://images.pexels.com/photos/3483098/pexels-photo-3483098.jpeg?auto=compress&w=700',
-        description: 'Peru is among the world\'s most celebrated culinary destinations. Experience private dinners with acclaimed chefs, market tours and cooking classes in Lima, Cusco and beyond.',
-        experiences: ['Private dining at Central, Lima', 'Mercado San Pedro cooking class', 'Pisco distillery tour', 'Amazonian ingredients tasting'],
+        description: 'Peru is among the world’s most celebrated culinary destinations. Savor regional Andean cuisine, Sacred Valley harvests, and Lima’s coastal gastronomy.',
+        experiences: ['Cusco traditional markets & dining', 'Trail chef cuisine on the Inca Trail', 'Andahuaylillas–Puno highland buffet', 'Lima coastal culinary gateway'],
+        href: '/destinations/lima',
+        ctaLabel: 'EXPLORE LIMA',
     },
     {
         id: 'wildlife',
-        title: 'Wildlife & Nature',
+        title: 'Wildlife & Amazon Nature',
         icon: '◆',
         image: 'https://images.pexels.com/photos/3389029/pexels-photo-3389029.jpeg?auto=compress&w=700',
-        description: 'From Andean condors to Amazonian macaws, Peru hosts extraordinary biodiversity. Our expert naturalist guides bring you close to wildlife in its natural habitat, responsibly.',
-        experiences: ['Condor watching at Colca Canyon', 'Amazon nocturnal wildlife walk', 'Birdwatching in cloud forest', 'Sea turtle conservation project'],
+        description: 'Venture into the southern Peruvian Amazon from Puerto Maldonado. Our naturalist guides bring you into oxbow lake ecosystems teeming with birdlife, caiman, and giant river otters.',
+        experiences: ['Puerto Maldonado riverboat expedition', 'Oxbow lake canoe excursions', 'Giant river otter & black caiman spotting', 'Tambopata rainforest trail walks'],
+        href: '/destinations/amazon',
+        ctaLabel: 'EXPLORE THE AMAZON',
     },
     {
         id: 'wellness',
-        title: 'Wellness & Retreats',
+        title: 'Scenic Rail & Hot Springs',
         icon: '◆',
         image: 'https://images.pexels.com/photos/4388167/pexels-photo-4388167.jpeg?auto=compress&w=700',
-        description: 'Reconnect with yourself in some of the world\'s most powerful landscapes. From high-altitude yoga to traditional healing practices, these retreats nourish both body and spirit.',
-        experiences: ['Andean mountain yoga retreat', 'Traditional healing ceremony', 'Hot spring spa at Aguas Calientes', 'Meditation at Sacred Valley farms'],
+        description: 'Unwind at a gentler pace with panoramic train journeys through the Urubamba River canyon, boutique 3-star hotels, and free afternoons in Aguas Calientes and Cusco.',
+        experiences: ['Ollantaytambo to Aguas Calientes train', 'Aguas Calientes thermal springs', 'Slow acclimatization walks in Cusco', 'Boutique Sacred Valley stays'],
+        href: '/packages/cusco-and-machu-picchu-by-train',
+        ctaLabel: 'VIEW TRAIN JOURNEY',
     },
     {
         id: 'photography',
-        title: 'Photography Expeditions',
+        title: 'Archaeology & Landscapes',
         icon: '◆',
         image: 'https://images.pexels.com/photos/5858240/pexels-photo-5858240.jpeg?auto=compress&w=700',
-        description: 'Capture Peru through the lens with professional photographer guides who know exactly where the light falls, when the mist clears and how to frame the Andes for the perfect shot.',
-        experiences: ['Machu Picchu sunrise shoot', 'Colca Canyon golden hour', 'Lima street photography walk', 'Nazca Lines aerial photography'],
+        description: 'Capture Peru’s most iconic Inca sites in morning light—from the upper terraces of Machu Picchu at Inti Punku to the concentric circles of Moray and salt ponds of Maras.',
+        experiences: ['Inti Punku (Sun Gate) first view', 'Maras terraced salt ponds', 'Moray concentric agricultural sinkholes', 'Pisac pink-granite Intihuatana'],
+        href: '/destinations/machu-picchu',
+        ctaLabel: 'EXPLORE MACHU PICCHU',
     },
 ];
 
@@ -112,8 +124,8 @@ export default function ExperiencesPage() {
                                             </li>
                                         ))}
                                     </ul>
-                                    <a href="/contact" className="text-[9px] tracking-[0.2em] uppercase text-arcilla border-b border-arcilla/40 hover:border-arcilla pb-0.5 transition-colors duration-300">
-                                        ENQUIRE
+                                    <a href={cat.href} className="text-[9px] tracking-[0.2em] uppercase text-arcilla border-b border-arcilla/40 hover:border-arcilla pb-0.5 transition-colors duration-300">
+                                        {cat.ctaLabel}
                                     </a>
                                 </div>
                             </article>

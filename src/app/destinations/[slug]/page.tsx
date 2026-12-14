@@ -1,167 +1,166 @@
-import { destinations } from '@/data/destinations';
+import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { MapPin, Mountain, CalendarDays, Star } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { ArrowLeft, MapPin } from 'lucide-react';
-import Link from 'next/link';
-import type { Metadata } from 'next';
+import SafeImage from '@/components/SafeImage';
+import PhotoCarousel from '@/components/PhotoCarousel';
+import { destinations, getDestinationBySlug, getTripsByDestination } from '@/data/destinations';
 
 interface PageProps {
     params: { slug: string };
 }
+
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
     return destinations.map((d) => ({ slug: d.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-    const dest = destinations.find((d) => d.slug === params.slug);
-    if (!dest) return { title: 'Destination | Belmond Peru' };
+    const dest = getDestinationBySlug(params.slug);
+    if (!dest) return { title: 'Destination | Echoes of the Andes' };
+    const title = `${dest.name} | Echoes of the Andes`;
     return {
-        title: `${dest.name} | Belmond Peru`,
-        description: dest.tagline,
+        title,
+        description: dest.description,
+        openGraph: { title, description: dest.description, images: [dest.heroImage] },
     };
 }
 
-/* ── Mock hotel/experience data per destination ── */
-const experiences: Record<string, Array<{ title: string; img: string; type: string }>> = {
-    cusco: [
-        { title: 'Belmond Palacio Nazarenas', img: 'https://images.pexels.com/photos/3155666/pexels-photo-3155666.jpeg?auto=compress&w=600', type: 'Hotel' },
-        { title: 'Cuzco Sacred Valley Tour', img: 'https://images.pexels.com/photos/2356045/pexels-photo-2356045.jpeg?auto=compress&w=600', type: 'Experience' },
-        { title: 'Andean Culinary Journey', img: 'https://images.pexels.com/photos/5137664/pexels-photo-5137664.jpeg?auto=compress&w=600', type: 'Dining' },
-    ],
-    'machu-picchu': [
-        { title: 'Belmond Sanctuary Lodge', img: 'https://images.pexels.com/photos/2356059/pexels-photo-2356059.jpeg?auto=compress&w=600', type: 'Hotel' },
-        { title: 'Hiram Bingham Orient Express', img: 'https://images.pexels.com/photos/338504/pexels-photo-338504.jpeg?auto=compress&w=600', type: 'Train' },
-        { title: 'Sun Gate Sunrise Trek', img: 'https://images.pexels.com/photos/4388167/pexels-photo-4388167.jpeg?auto=compress&w=600', type: 'Experience' },
-    ],
-    lima: [
-        { title: 'Belmond Miraflores Park', img: 'https://images.pexels.com/photos/3483098/pexels-photo-3483098.jpeg?auto=compress&w=600', type: 'Hotel' },
-        { title: 'Lima Culinary Tour', img: 'https://images.pexels.com/photos/5137664/pexels-photo-5137664.jpeg?auto=compress&w=600', type: 'Dining' },
-        { title: 'Barranco Arts District Walk', img: 'https://images.pexels.com/photos/4388196/pexels-photo-4388196.jpeg?auto=compress&w=600', type: 'Experience' },
-    ],
-    arequipa: [
-        { title: 'Casa Andina Premium Arequipa', img: 'https://images.pexels.com/photos/4137786/pexels-photo-4137786.jpeg?auto=compress&w=600', type: 'Hotel' },
-        { title: 'Santa Catalina Monastery Visit', img: 'https://images.pexels.com/photos/2356053/pexels-photo-2356053.jpeg?auto=compress&w=600', type: 'Experience' },
-        { title: 'Volcanic Landscape Trek', img: 'https://images.pexels.com/photos/4388270/pexels-photo-4388270.jpeg?auto=compress&w=600', type: 'Adventure' },
-    ],
-    'puno-titicaca': [
-        { title: 'Titilaka Lodge', img: 'https://images.pexels.com/photos/4388167/pexels-photo-4388167.jpeg?auto=compress&w=600', type: 'Hotel' },
-        { title: 'Uros Floating Islands Tour', img: 'https://images.pexels.com/photos/2356053/pexels-photo-2356053.jpeg?auto=compress&w=600', type: 'Experience' },
-        { title: 'Taquile Island Day Trip', img: 'https://images.pexels.com/photos/3389029/pexels-photo-3389029.jpeg?auto=compress&w=600', type: 'Experience' },
-    ],
-};
-
-const defaultExperiences = [
-    { title: 'Luxury Stay', img: 'https://images.pexels.com/photos/3155666/pexels-photo-3155666.jpeg?auto=compress&w=600', type: 'Hotel' },
-    { title: 'Local Experience', img: 'https://images.pexels.com/photos/4137786/pexels-photo-4137786.jpeg?auto=compress&w=600', type: 'Experience' },
-    { title: 'Guided Tour', img: 'https://images.pexels.com/photos/2356053/pexels-photo-2356053.jpeg?auto=compress&w=600', type: 'Tour' },
-];
+const fmt = (n: number) => n.toLocaleString('en-US');
 
 export default function DestinationPage({ params }: PageProps) {
-    const dest = destinations.find((d) => d.slug === params.slug);
+    const dest = getDestinationBySlug(params.slug);
     if (!dest) notFound();
 
-    const exps = experiences[dest.slug] ?? defaultExperiences;
+    const destTrips = getTripsByDestination(dest.slug);
+
+    const facts = [
+        { icon: MapPin, label: 'Region', value: dest.region },
+        { icon: Mountain, label: 'Altitude', value: dest.altitude },
+        { icon: CalendarDays, label: 'Best Time to Visit', value: dest.bestTimeToVisit },
+    ];
 
     return (
-        <main className="min-h-screen" style={{ backgroundColor: '#F0E6D3' }}>
+        <main>
             <Header />
 
             {/* ── Hero ── */}
-            <section className="relative h-[60vh] min-h-[420px] overflow-hidden bg-charcoal">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={dest.image} alt={dest.name} className="absolute inset-0 w-full h-full object-cover opacity-80" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
-                <div className="absolute inset-0 flex flex-col items-center justify-end pb-14 text-center px-6">
-                    <p className="overline-text text-earth/90 text-[10px] mb-3">{dest.region}</p>
-                    <h1 className="font-serif text-4xl md:text-6xl font-light text-white tracking-wide leading-tight mb-4">
-                        {dest.name}
-                    </h1>
-                    <p className="text-white/70 text-sm font-light tracking-wide max-w-md">{dest.tagline}</p>
-                </div>
-            </section>
-
-            {/* ── Breadcrumb ── */}
-            <div className="border-b border-cream-dark">
-                <div className="max-w-5xl mx-auto px-6 py-4 flex items-center gap-3">
-                    <Link
-                        href="/#belmond-section"
-                        className="text-[10px] tracking-[0.2em] uppercase text-charcoal/50 hover:text-charcoal transition-colors flex items-center gap-1.5"
-                    >
-                        <ArrowLeft size={10} strokeWidth={2} />
-                        Back to Map
-                    </Link>
-                    <span className="text-charcoal/20">·</span>
-                    <div className="flex items-center gap-1">
-                        <MapPin size={10} strokeWidth={1.5} className="text-earth" />
-                        <span className="text-[10px] tracking-[0.1em] uppercase text-earth">{dest.region}</span>
-                    </div>
-                </div>
-            </div>
-
-            {/* ── Intro ── */}
-            <section className="relative overflow-hidden py-16" style={{ background: 'linear-gradient(135deg, #F0E6D3 0%, #EAD9C4 50%, #E3CEAF 100%)' }}>
-                <div
-                    className="absolute inset-0 opacity-[0.04] pointer-events-none"
-                    style={{
-                        backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23854E3D' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-                    }}
-                />
-                <div className="relative z-10 max-w-3xl mx-auto px-6 text-center">
-                    <p className="font-display text-xl md:text-2xl font-semibold text-bosque leading-relaxed">
-                        &ldquo;{dest.tagline}&rdquo; &mdash; where luxury meets the spirit of Peru&apos;s most iconic landscapes.
-                    </p>
-                    <div className="h-px w-12 bg-arcilla mx-auto mt-8" />
-                </div>
-            </section>
-
-            {/* ── Experiences Grid ── */}
-            <section className="relative overflow-hidden pb-24" style={{ backgroundColor: '#F0E6D3' }}>
-                <div
-                    className="absolute inset-0 opacity-[0.025] pointer-events-none"
-                    style={{
-                        backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23483331' fill-opacity='1'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-                    }}
-                />
-                <div className="relative z-10 max-w-5xl mx-auto px-6">
-                <div className="flex items-center justify-between mb-10">
-                    <div>
-                        <p className="text-[10px] tracking-[0.3em] uppercase text-arcilla mb-2">Curated for you</p>
-                        <h2 className="font-display text-2xl md:text-3xl font-semibold text-bosque tracking-wide">
-                            STAYS &amp; EXPERIENCES
-                        </h2>
-                    </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    {exps.map((exp) => (
-                        <div
-                            key={exp.title}
-                            className="group cursor-pointer"
-                        >
-                            {/* Image */}
-                            <div className="aspect-[4/3] overflow-hidden bg-cream-dark mb-4 relative">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
-                                    src={exp.img}
-                                    alt={exp.title}
-                                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                                />
-                                {/* Type badge */}
-                                <div className="absolute top-3 left-3 bg-white/90 px-2 py-1">
-                                    <span className="text-[8px] tracking-[0.15em] uppercase text-charcoal">{exp.type}</span>
-                                </div>
+            <section className="relative min-h-[60vh] md:h-[70vh] bg-tierra flex items-end overflow-hidden">
+                <SafeImage src={dest.heroImage} alt={dest.name} loading="eager" className="absolute inset-0 w-full h-full object-cover opacity-70" />
+                <div className="absolute inset-0 bg-gradient-to-t from-tierra via-tierra/50 to-black/30 pointer-events-none" />
+                <div className="relative z-10 w-full max-w-[1200px] mx-auto px-6 md:px-8 pb-12 md:pb-16 pt-36">
+                    <nav aria-label="Breadcrumb" className="text-[10px] tracking-[0.2em] uppercase text-white/70 mb-5">
+                        <Link href="/" className="hover:text-white">Home</Link>
+                        <span className="mx-2">/</span>
+                        <Link href="/destinations" className="hover:text-white">Destinations</Link>
+                        <span className="mx-2">/</span>
+                        <span className="text-white">{dest.name}</span>
+                    </nav>
+                    <h1 className="font-display text-4xl md:text-6xl font-semibold text-white tracking-wider leading-tight max-w-4xl">{dest.name}</h1>
+                    <div className="mt-4 h-px w-16 bg-arcilla" />
+                    <p className="mt-5 text-white/80 max-w-2xl text-base md:text-lg font-light">{dest.tagline}</p>
+                    <dl className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl">
+                        {facts.map(({ icon: Icon, label, value }) => (
+                            <div key={label} className="bg-white/10 backdrop-blur-sm border border-white/20 px-4 py-3">
+                                <dt className="flex items-center gap-2 text-[9px] tracking-[0.25em] uppercase text-ocaso">
+                                    <Icon size={12} strokeWidth={1.5} /> {label}
+                                </dt>
+                                <dd className="mt-1 text-sm text-white leading-snug">{value}</dd>
                             </div>
-                            <h3 className="font-serif text-lg font-light text-charcoal group-hover:text-earth transition-colors duration-300">
-                                {exp.title}
-                            </h3>
-                            <a href="#" className="cta-link text-[9px] mt-2">
-                                Explore →
-                            </a>
-                        </div>
-                    ))}
+                        ))}
+                    </dl>
                 </div>
+            </section>
+
+            {/* ── About ── */}
+            <section className="bg-crema py-16 md:py-24">
+                <div className="max-w-[1200px] mx-auto px-6 md:px-8">
+                    <div className="max-w-3xl">
+                        <p className="overline-text mb-2">About</p>
+                        <h2 className="section-title !text-3xl md:!text-5xl">About {dest.name}</h2>
+                        <p className="mt-6 text-tierra text-lg font-light leading-relaxed">{dest.description}</p>
+                        <p className="mt-4 text-tierra-light text-base font-light leading-relaxed">{dest.longDescription}</p>
+                    </div>
+
+                    <h3 className="mt-14 mb-6 font-display text-2xl font-semibold text-tierra">Key Highlights &amp; Sites</h3>
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        {dest.highlights.map((h) => (
+                            <li key={h} className="flex items-start gap-3 bg-white shadow-sm px-5 py-4">
+                                <Star className="w-4 h-4 text-arcilla mt-0.5 shrink-0" strokeWidth={1.5} />
+                                <span className="text-[15px] text-tierra leading-snug">{h}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </section>
+
+            {/* ── Gallery ── */}
+            <section className="bg-crema-dark/40 py-16 md:py-24">
+                <div className="max-w-[1000px] mx-auto px-6 md:px-8">
+                    <p className="overline-text mb-2">Gallery</p>
+                    <h2 className="section-title !text-3xl md:!text-4xl mb-8">{dest.name} in Pictures</h2>
+                    <PhotoCarousel images={dest.gallery} />
+                </div>
+            </section>
+
+            {/* ── Official trips ── */}
+            <section className="bg-crema py-16 md:py-24">
+                <div className="max-w-[1200px] mx-auto px-6 md:px-8">
+                    <p className="overline-text mb-2">Journeys</p>
+                    <h2 className="section-title !text-3xl md:!text-4xl mb-10">Official Trips Featuring {dest.name}</h2>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        {destTrips.map((trip) => (
+                            <article key={trip.slug} className="group bg-white shadow-sm hover:shadow-lg transition-shadow duration-500 flex flex-col">
+                                <Link href={`/packages/${trip.slug}`} className="relative block aspect-[16/10] overflow-hidden" aria-label={trip.title}>
+                                    <SafeImage src={trip.heroImage} alt={trip.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent pointer-events-none" />
+                                    <div className="absolute top-4 left-4 flex gap-2">
+                                        <span className="text-[9px] tracking-[0.2em] uppercase text-white bg-arcilla px-3 py-1">{trip.durationDays} Days</span>
+                                        <span className="text-[9px] tracking-[0.2em] uppercase text-white bg-tierra/80 px-3 py-1">{trip.difficulty}</span>
+                                    </div>
+                                </Link>
+                                <div className="p-6 flex flex-col flex-1">
+                                    <h3 className="font-display text-xl font-semibold text-tierra leading-tight">{trip.title}</h3>
+                                    <p className="mt-2 text-[13px] text-tierra-light font-light leading-snug line-clamp-3">{trip.subtitle}</p>
+                                    <div className="mt-auto pt-5 flex items-center justify-between gap-3">
+                                        <p className="text-arcilla font-medium leading-tight">
+                                            From ${fmt(trip.priceUsd)} USD
+                                            <span className="block text-[10px] tracking-[0.15em] uppercase text-tierra/50 font-normal">{trip.priceNote}</span>
+                                        </p>
+                                        <Link
+                                            href={`/packages/${trip.slug}`}
+                                            className="inline-block border border-tierra text-tierra text-[10px] tracking-[0.25em] uppercase px-5 py-2.5 hover:bg-tierra hover:text-white transition-all duration-400"
+                                        >
+                                            View Itinerary
+                                        </Link>
+                                    </div>
+                                </div>
+                            </article>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* ── CTA ── */}
+            <section className="relative bg-tierra py-20 md:py-24 text-center overflow-hidden">
+                <div className="absolute inset-0 bg-gradient-to-br from-cielo/40 via-transparent to-arcilla/30 pointer-events-none" />
+                <div className="relative z-10 max-w-2xl mx-auto px-6">
+                    <p className="text-[10px] tracking-[0.3em] uppercase text-ocaso mb-4">Tailor-made</p>
+                    <h2 className="font-display text-3xl md:text-5xl font-semibold text-white tracking-wider">Plan a Custom Trip to {dest.name}</h2>
+                    <div className="mt-5 h-px w-16 bg-arcilla mx-auto" />
+                    <p className="mt-5 text-white/65 font-light leading-relaxed">
+                        Prefer a different pace, extra days or a private departure? Tell us what you have in mind and we will design it with you.
+                    </p>
+                    <Link
+                        href={`/contact?destination=${dest.slug}`}
+                        className="mt-8 inline-block bg-arcilla hover:bg-arcilla-light text-white text-[11px] tracking-[0.25em] uppercase px-8 py-4 transition-colors duration-300"
+                    >
+                        Start Planning
+                    </Link>
                 </div>
             </section>
 

@@ -1,146 +1,61 @@
 import type { MetadataRoute } from 'next';
+import { trips } from '@/data/trips';
+import { destinations } from '@/data/destinations';
+
+export const dynamic = 'force-static';
 
 const SITE_URL = 'https://www.echoesoftheandes.com';
 
+type Entry = MetadataRoute.Sitemap[number];
+
+const staticRoutes: Array<{ path: string; changeFrequency: Entry['changeFrequency']; priority: number }> = [
+    { path: '', changeFrequency: 'weekly', priority: 1 },
+    { path: '/destinations', changeFrequency: 'weekly', priority: 0.9 },
+    { path: '/packages', changeFrequency: 'weekly', priority: 0.9 },
+    { path: '/experiences', changeFrequency: 'monthly', priority: 0.8 },
+    { path: '/culture', changeFrequency: 'monthly', priority: 0.8 },
+    { path: '/blog', changeFrequency: 'weekly', priority: 0.8 },
+    { path: '/contact', changeFrequency: 'yearly', priority: 0.75 },
+];
+
+/* Existing blog posts (pages still exist; slugs mirror src/app/blog/[slug]) */
+const blogPosts: Array<{ slug: string; date: string }> = [
+    { slug: 'dawn-at-machu-picchu', date: '2026-03-28' },
+    { slug: 'lima-gastronomy', date: '2026-03-15' },
+    { slug: 'andean-condor-colca', date: '2026-03-05' },
+    { slug: 'amazon-biodiversity', date: '2026-02-20' },
+    { slug: 'titicaca-uros-islands', date: '2026-02-08' },
+    { slug: 'nazca-lines-mystery', date: '2026-01-25' },
+];
+
 export default function sitemap(): MetadataRoute.Sitemap {
+    const now = new Date();
+
     return [
-        {
-            url: SITE_URL,
-            lastModified: new Date(),
-            changeFrequency: 'weekly',
-            priority: 1,
-        },
-        {
-            url: `${SITE_URL}/destinations`,
-            lastModified: new Date(),
-            changeFrequency: 'weekly',
-            priority: 0.9,
-        },
-        {
-            url: `${SITE_URL}/destinations/machu-picchu`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
+        // Trailing slash matches next.config.mjs `trailingSlash: true`
+        ...staticRoutes.map((r) => ({
+            url: `${SITE_URL}${r.path}${r.path ? '/' : ''}`,
+            lastModified: now,
+            changeFrequency: r.changeFrequency,
+            priority: r.priority,
+        })),
+        ...destinations.map((d) => ({
+            url: `${SITE_URL}/destinations/${d.slug}/`,
+            lastModified: now,
+            changeFrequency: 'monthly' as const,
             priority: 0.85,
-        },
-        {
-            url: `${SITE_URL}/destinations/cusco`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
+        })),
+        ...trips.map((t) => ({
+            url: `${SITE_URL}/packages/${t.slug}/`,
+            lastModified: now,
+            changeFrequency: 'monthly' as const,
             priority: 0.85,
-        },
-        {
-            url: `${SITE_URL}/destinations/lima`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.8,
-        },
-        {
-            url: `${SITE_URL}/destinations/amazon-iquitos`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.8,
-        },
-        {
-            url: `${SITE_URL}/destinations/puno-titicaca`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.8,
-        },
-        {
-            url: `${SITE_URL}/destinations/arequipa`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.75,
-        },
-        {
-            url: `${SITE_URL}/destinations/colca-canyon`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.75,
-        },
-        {
-            url: `${SITE_URL}/destinations/nazca-lines`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.75,
-        },
-        {
-            url: `${SITE_URL}/destinations/trujillo`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
+        })),
+        ...blogPosts.map((p) => ({
+            url: `${SITE_URL}/blog/${p.slug}/`,
+            lastModified: new Date(p.date),
+            changeFrequency: 'monthly' as const,
             priority: 0.7,
-        },
-        {
-            url: `${SITE_URL}/destinations/huaraz`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.7,
-        },
-        {
-            url: `${SITE_URL}/packages`,
-            lastModified: new Date(),
-            changeFrequency: 'weekly',
-            priority: 0.9,
-        },
-        {
-            url: `${SITE_URL}/experiences`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.85,
-        },
-        {
-            url: `${SITE_URL}/culture`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.8,
-        },
-        {
-            url: `${SITE_URL}/blog`,
-            lastModified: new Date(),
-            changeFrequency: 'weekly',
-            priority: 0.8,
-        },
-        {
-            url: `${SITE_URL}/blog/dawn-at-machu-picchu`,
-            lastModified: new Date('2026-03-28'),
-            changeFrequency: 'monthly',
-            priority: 0.7,
-        },
-        {
-            url: `${SITE_URL}/blog/lima-gastronomy`,
-            lastModified: new Date('2026-03-15'),
-            changeFrequency: 'monthly',
-            priority: 0.7,
-        },
-        {
-            url: `${SITE_URL}/blog/andean-condor-colca`,
-            lastModified: new Date('2026-03-05'),
-            changeFrequency: 'monthly',
-            priority: 0.7,
-        },
-        {
-            url: `${SITE_URL}/blog/amazon-biodiversity`,
-            lastModified: new Date('2026-02-20'),
-            changeFrequency: 'monthly',
-            priority: 0.7,
-        },
-        {
-            url: `${SITE_URL}/blog/titicaca-uros-islands`,
-            lastModified: new Date('2026-02-08'),
-            changeFrequency: 'monthly',
-            priority: 0.7,
-        },
-        {
-            url: `${SITE_URL}/blog/nazca-lines-mystery`,
-            lastModified: new Date('2026-01-25'),
-            changeFrequency: 'monthly',
-            priority: 0.7,
-        },
-        {
-            url: `${SITE_URL}/contact`,
-            lastModified: new Date(),
-            changeFrequency: 'yearly',
-            priority: 0.75,
-        },
+        })),
     ];
 }

@@ -3,33 +3,23 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUp, Home } from 'lucide-react';
+import { destinations } from '@/data/destinations';
+import { trips } from '@/data/trips';
 
-const footerLinks = {
-    Explore: ['Destinations', 'Experiences', 'Itineraries', 'Culture & Heritage'],
-    'About Us': ['Our Vision', 'Team', 'Press', 'Social Responsibility'],
-    'Plan Your Trip': ['FAQ', 'Gift Cards', 'Travel Agents', 'Blog'],
-    'Follow Us': ['Newsletter', 'Instagram', 'Facebook', 'Pinterest'],
-};
+const exploreLinks = [
+    { label: 'All Destinations', href: '/destinations' },
+    { label: 'All Packages', href: '/packages' },
+    { label: 'Experiences', href: '/experiences' },
+    { label: 'Culture & Heritage', href: '/culture' },
+    { label: 'Blog', href: '/blog' },
+    { label: 'Contact', href: '/contact' },
+];
 
-const linkHrefs: Record<string, string> = {
-    'Destinations': '/destinations',
-    'Experiences': '/experiences',
-    'Itineraries': '/packages',
-    'Culture & Heritage': '/culture',
-    'Our Vision': '#',
-    'Team': '#',
-    'Press': '#',
-    'Social Responsibility': '#',
-    'FAQ': '#',
-    'Gift Cards': '#',
-    'Travel Agents': '#',
-    'Blog': '/blog',
-    'Newsletter': '#',
-    'Instagram': 'https://instagram.com',
-    'Facebook': 'https://facebook.com',
-    'Pinterest': 'https://pinterest.com',
-    'YouTube': 'https://youtube.com',
-};
+const socialLinks = [
+    { label: 'Instagram', href: 'https://instagram.com' },
+    { label: 'Facebook', href: 'https://facebook.com' },
+    { label: 'Pinterest', href: 'https://pinterest.com' },
+];
 
 export default function Footer() {
     const [showScroll, setShowScroll] = useState(false);
@@ -132,25 +122,79 @@ export default function Footer() {
 
                     {/* Links Grid */}
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-8">
-                        {Object.entries(footerLinks).map(([category, links]) => (
-                            <div key={category}>
-                                <h4 className="text-white/80 text-[10px] tracking-[0.3em] uppercase mb-5 font-sans">
-                                    {category}
-                                </h4>
-                                <ul className="space-y-3">
-                                    {links.map((link) => (
-                                        <li key={link}>
-                                            <a
-                                                href={linkHrefs[link] ?? '#'}
-                                                className="text-[12px] tracking-wide text-white/35 hover:text-ocaso transition-colors duration-300"
-                                            >
-                                                {link}
-                                            </a>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        ))}
+                        <div>
+                            <h4 className="text-white/80 text-[10px] tracking-[0.3em] uppercase mb-5 font-sans">
+                                Destinations
+                            </h4>
+                            <ul className="space-y-3">
+                                {destinations.map((dest) => (
+                                    <li key={dest.slug}>
+                                        <a
+                                            href={`/destinations/${dest.slug}`}
+                                            className="text-[12px] tracking-wide text-white/35 hover:text-ocaso transition-colors duration-300"
+                                        >
+                                            {dest.name}
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 className="text-white/80 text-[10px] tracking-[0.3em] uppercase mb-5 font-sans">
+                                Official Packages
+                            </h4>
+                            <ul className="space-y-3">
+                                {trips.map((trip) => (
+                                    <li key={trip.slug}>
+                                        <a
+                                            href={`/packages/${trip.slug}`}
+                                            className="text-[12px] tracking-wide text-white/35 hover:text-ocaso transition-colors duration-300 block"
+                                        >
+                                            {trip.title}
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 className="text-white/80 text-[10px] tracking-[0.3em] uppercase mb-5 font-sans">
+                                Explore
+                            </h4>
+                            <ul className="space-y-3">
+                                {exploreLinks.map((item) => (
+                                    <li key={item.label}>
+                                        <a
+                                            href={item.href}
+                                            className="text-[12px] tracking-wide text-white/35 hover:text-ocaso transition-colors duration-300"
+                                        >
+                                            {item.label}
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 className="text-white/80 text-[10px] tracking-[0.3em] uppercase mb-5 font-sans">
+                                Follow Us
+                            </h4>
+                            <ul className="space-y-3">
+                                {socialLinks.map((item) => (
+                                    <li key={item.label}>
+                                        <a
+                                            href={item.href}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="text-[12px] tracking-wide text-white/35 hover:text-ocaso transition-colors duration-300"
+                                        >
+                                            {item.label}
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
                     </div>
                 </div>
 
