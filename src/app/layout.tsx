@@ -4,7 +4,7 @@ import './globals.css';
 import SeasonalTheme from '@/components/SeasonalTheme';
 
 /* ── Canonical domain — change if your domain is different ── */
-const SITE_URL = 'https://www.echoesoftheandes.com';
+const SITE_URL = 'https://echoesoftheandeslatam.com';
 
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
@@ -74,7 +74,7 @@ export const metadata: Metadata = {
         description:
             'Bespoke luxury journeys through Peru — Machu Picchu, Sacred Valley, Amazon, Lake Titicaca.',
         images: [`${SITE_URL}/og-image.jpg`],
-        creator: '@echoesoftheandes',
+        creator: '@echoesoftheandeslatam',
     },
 
     alternates: {
@@ -117,8 +117,8 @@ const jsonLd = {
                 availableLanguage: ['English', 'Spanish', 'French'],
             },
             sameAs: [
-                'https://www.instagram.com/echoesoftheandes',
-                'https://www.facebook.com/echoesoftheandes',
+                'https://www.instagram.com/echoesoftheandeslatam',
+                'https://www.facebook.com/echoesoftheandeslatam',
             ],
             areaServed: 'PE',
             priceRange: '$$$',

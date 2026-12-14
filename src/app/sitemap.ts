@@ -4,7 +4,7 @@ import { destinations } from '@/data/destinations';
 
 export const dynamic = 'force-static';
 
-const SITE_URL = 'https://www.echoesoftheandes.com';
+const SITE_URL = 'https://echoesoftheandeslatam.com';
 
 type Entry = MetadataRoute.Sitemap[number];
 
